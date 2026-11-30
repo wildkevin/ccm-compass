@@ -210,7 +210,7 @@ footer{padding:48px 0 64px;color:var(--slate);font-size:15px}
 <ol class="startsteps">
 <li><h3>Bring in what exists</h3><p class="muted">Decks, Confluence pages, Jira and meeting notes come in as evidence, each linked to its original.</p></li>
 <li><h3>Agree a first version together</h3><p class="muted">Compass drafts the current scope, decisions and open questions, and lists where old sources disagree. Business, Transformation and IT settle them in a workshop.</p></li>
-<li><h3>Run an eight-week pilot</h3><p class="muted">From an agreed date, the rule applies on both projects. We track repeat questions, time from idea to agreed spec, and rework after build starts.</p></li>
+<li><h3>Run a four-week pilot</h3><p class="muted">From an agreed date, the rule applies on both projects. We track repeat questions, time from idea to agreed spec, and rework after build starts.</p></li>
 <li><h3>Decide together</h3><p class="muted">Roll out to more CCM teams, change what didn't work, or stop. Everything is plain text, so stopping costs very little.</p></li>
 </ol>
 </div></section>
@@ -293,10 +293,9 @@ setStep(0);
 /* people */
 const people = [
  {n:'Grace', r:'Business', img:'s2', day:[['Monday','Analysts can\'t see which ratios drove the credit summary FAA writes. Grace types the problem into Copilot Chat in her own words.'],['Monday, ten minutes later','Compass asks two questions and drafts the idea. She tweaks one line and submits it.'],['Wednesday','She drops the workshop deck into chat instead of emailing it round. Compass spots a date that clashes with what was agreed.'],['Friday','The digest tells her what was agreed this week. No status call needed.']]},
- {n:'Priya', r:'Transformation, product owner', img:'s4', day:[['Monday','Her Needs you list shows one idea to accept and one spec to approve.'],['Tuesday','The spec arrives already drafted and checked against policy. She reviews rather than writes.'],['Wednesday','Model risk clears its flag. She approves, and the status page and Teams update by themselves.'],['Thursday','Fifteen-minute weekly review of anything stuck past its target date.']]},
+ {n:'Priya', r:'Transformation, product owner', img:'s4', day:[['Monday','Her Needs you list shows one idea to accept and one spec to approve.'],['Tuesday','The spec arrives already drafted and checked against policy. She reviews rather than writes.'],['Wednesday','The model risk flag is cleared. She approves, and the status page and Teams update by themselves.'],['Thursday','Fifteen-minute weekly review of anything stuck past its target date.']]},
  {n:'Kasia', r:'IT business analyst', img:'s6', day:[['Monday','She runs a Ready check on a newly agreed spec. It finds a missing response-time target.'],['Monday afternoon','Arjun, the tech lead, adds the target. The check passes.'],['Tuesday','Compass drafts three Jira stories. Each one links back to its spec.'],['Any day','"Why are we building this?" now always has an answer.']]},
  {n:'Wei', r:'IT developer', img:'s1', day:[['Monday','He hits a TODO about covenant checks and asks Compass instead of pinging three people.'],['Monday, seconds later','The answer is Agreed, with the decision behind it.'],['Wednesday','Something isn\'t covered. Compass raises a question with the right owner.'],['Thursday','The answer comes back and is recorded for the next person who asks.']]},
- {n:'Tom', r:'Model risk', img:'s3', day:[['Tuesday','He gets a flag only because a spec involves agent-written analysis.'],['Tuesday','He sees it before anything is built, comments in one place and clears it.'],['Later','His decision sits next to the spec, so nobody has to ask him again.']]},
 ];
 const tabs = $('#peopleTabs'), pp = $('#personPanel');
 people.forEach((p,i) => { const b = document.createElement('button'); b.className='person'; b.type='button'; b.setAttribute('role','tab');

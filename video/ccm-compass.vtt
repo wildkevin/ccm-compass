@@ -85,77 +85,77 @@ Priya, our product owner in Transformation, accepts the idea.
 Compass drafts the spec, and checks it against model risk, data, compliance and security.
 
 22
-00:01:43.400 --> 00:01:52.250
-One flag goes to Tom in model risk: agent-written analysis needs agreed review criteria. He sees it early, before anyone builds.
+00:01:43.400 --> 00:01:51.050
+One check flags that agent-written analysis needs agreed review criteria, so it's sorted out early, before anyone builds.
 
 23
-00:01:52.400 --> 00:01:58.250
-Once Tom clears it, Priya approves it from her Needs you list.
+00:01:51.200 --> 00:01:57.450
+Once the flag is cleared, Priya approves it from her Needs you list.
 
 24
-00:01:58.400 --> 00:02:01.250
+00:01:57.600 --> 00:02:00.450
 Approval updates everything by itself.
 
 25
-00:02:01.400 --> 00:02:04.650
+00:02:00.600 --> 00:02:03.850
 The Teams channel gets a short note.
 
 26
-00:02:04.800 --> 00:02:12.650
+00:02:04.000 --> 00:02:11.850
 And the status page refreshes, so nobody has to chase anyone to find out where we are.
 
 27
-00:02:12.800 --> 00:02:16.850
+00:02:12.000 --> 00:02:16.050
 Kasia, our business analyst, runs a Ready check.
 
 28
-00:02:17.000 --> 00:02:19.850
+00:02:16.200 --> 00:02:19.050
 It spots a missing response-time target.
 
 29
-00:02:20.000 --> 00:02:27.050
+00:02:19.200 --> 00:02:26.250
 Once that's filled in, Compass drafts the Jira stories, each linked back to its spec.
 
 30
-00:02:27.200 --> 00:02:32.050
+00:02:26.400 --> 00:02:31.250
 Wei, a developer, asks Compass before he asks a person.
 
 31
-00:02:32.200 --> 00:02:37.050
+00:02:31.400 --> 00:02:36.250
 He gets an answer in seconds, with the decision behind it.
 
 32
-00:02:37.200 --> 00:02:41.850
+00:02:36.400 --> 00:02:41.050
 And a note that an old deck says otherwise.
 
 33
-00:02:42.000 --> 00:02:44.850
+00:02:41.200 --> 00:02:44.050
 Each thing has one home.
 
 34
-00:02:45.000 --> 00:02:49.050
+00:02:44.200 --> 00:02:48.250
 Agreements live in Compass. Sensitive files stay in OneDrive.
 
 35
-00:02:49.200 --> 00:02:54.250
+00:02:48.400 --> 00:02:53.450
 Delivery stays in Jira. And Teams is just for nudges.
 
 36
-00:02:54.400 --> 00:03:01.250
+00:02:53.600 --> 00:03:00.450
 We'll start with two live projects: FAA, our financial analysis agents, and the Pricing Agent.
 
 37
-00:03:01.400 --> 00:03:06.650
+00:03:00.600 --> 00:03:05.850
 We bring in their existing material, and agree a first version together.
 
 38
-00:03:06.800 --> 00:03:13.450
-Then we run an eight-week pilot, and decide together whether to roll it out.
+00:03:05.1000 --> 00:03:12.650
+Then we run a four-week pilot, and decide together whether to roll it out.
 
 39
-00:03:13.600 --> 00:03:16.250
+00:03:12.800 --> 00:03:15.450
 Meetings decide. Compass remembers.
 
 40
-00:03:16.400 --> 00:03:22.650
+00:03:15.600 --> 00:03:21.850
 Thanks for watching. The proposal and the interactive overview have all the detail.
