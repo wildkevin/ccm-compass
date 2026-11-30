@@ -11,7 +11,7 @@ The rule it supports: **if it isn't marked Agreed, it isn't agreed.**
 | Branch | What's in it |
 |---|---|
 | `main` | The extension code and the build docs |
-| `gh-pages` | The public overview page and explainer video, served by GitHub Pages |
+| `gh-pages` | The public overview page and explainer video, served by GitHub Pages, plus their source in `source/` |
 
 Keeping the site on its own branch means page and video updates never mix with code changes.
 
