@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CCM Compass: one place to agree what we build</title>
-<meta name="description" content="How business, transformation and IT will agree what we build, in one place, inside VS Code Copilot.">
+<meta name="description" content="How business, transformation and IT will agree what we build, in one place, in a simple window inside VS Code.">
 <style>
 @font-face{font-family:"DM Sans";src:url("assets/DMSans.ttf") format("truetype");font-weight:100 1000;font-display:swap}
 :root{--paper:#F6F7F9;--white:#fff;--ink:#172033;--slate:#5A6577;--mute:#6E7787;--rule:#DCE1E8;--rule2:#E9ECF1;--desk:#E9ECF1;
@@ -147,7 +147,7 @@ footer{border-top:1px solid var(--rule);padding:36px 0 56px;color:var(--mute);fo
 <section class="hero"><div class="wrap">
 <div class="col">
 <h1>One place to agree what we build.</h1>
-<p class="lede">Business, transformation and IT shape our AI products together. Today, what we've agreed is spread across decks, chats, Confluence, Jira and people's memories. CCM Compass keeps one trusted record, inside the VS Code Copilot we already use.</p>
+<p class="lede">Business, transformation and IT shape our AI products together. Today, what we've agreed is spread across decks, chats, Confluence, Jira and people's memories. CCM Compass keeps one trusted record, in its own window inside VS Code, powered by the Copilot we already use.</p>
 </div>
 <article class="record" aria-label="Example record">
 <div class="record-top"><span class="record-id num">FAA &nbsp;DEC-007</span><button class="replay" id="replay" type="button">Replay</button></div>
@@ -188,7 +188,7 @@ footer{border-top:1px solid var(--rule);padding:36px 0 56px;color:var(--mute);fo
 <section id="ask"><div class="wrap">
 <div class="col"><h2>Ask Compass</h2><p class="lede">It answers only from what's been recorded, shows where each answer came from, and says so when it doesn't know.</p></div>
 <div class="ask"><div class="qs" id="qs"></div>
-<div class="panel"><div class="panel-head">Copilot Chat</div><div class="thread" id="thread" aria-live="polite"><p class="empty">Pick a question to see how Compass answers.</p></div></div></div>
+<div class="panel"><div class="panel-head">Ask Compass</div><div class="thread" id="thread" aria-live="polite"><p class="empty">Pick a question to see how Compass answers.</p></div></div></div>
 <p class="small" style="margin-top:14px">Example content.</p>
 </div></section>
 
@@ -216,7 +216,8 @@ footer{border-top:1px solid var(--rule);padding:36px 0 56px;color:var(--mute);fo
 <section id="faq"><div class="wrap"><div class="col">
 <h2>Questions people ask</h2>
 <div class="faq">
-<details><summary>Do I need to learn git?</summary><p>No. You use Copilot Chat and the Compass sidebar. Compass handles everything underneath.</p></details>
+<details><summary>Do I need to learn git?</summary><p>No. You work in the Compass window, which feels like a simple app: the record, a chat and your to-dos. Compass handles everything underneath.</p></details>
+<details><summary>Do I have to use Copilot Chat?</summary><p>No. Compass has its own window inside VS Code. Developers can also ask it from Copilot Chat while they code, and get the same answers.</p></details>
 <details><summary>Is this another place to check?</summary><p>It replaces several. Teams nudges you when something needs you, and the status page answers "where are we?" without anyone updating it.</p></details>
 <details><summary>What happens to Confluence and our existing decks?</summary><p>They stay where they are as history, and Compass links to them. New agreements happen in Compass.</p></details>
 <details><summary>Can Compass approve things on its own?</summary><p>No. Compass drafts, checks and reminds. Only people approve.</p></details>
@@ -273,7 +274,7 @@ setStep(0);
 
 /* roles */
 const ROLES = [
- {n:'Grace', r:'Business', img:'s2', d:[['Monday','Analysts can\'t see which ratios drove the credit summary FAA writes. Grace types the problem into Copilot Chat in her own words.'],['Monday','Compass asks two questions and drafts the idea. She tweaks one line and submits it.'],['Wednesday','She drops the workshop deck into chat instead of emailing it round. Compass spots a date that clashes with what was agreed.'],['Friday','The digest tells her what was agreed this week. No status call needed.']]},
+ {n:'Grace', r:'Business', img:'s8', d:[['Monday','Analysts can\'t see which ratios drove the credit summary FAA writes. Grace types the problem into Compass in her own words.'],['Monday','Compass asks two questions and drafts the idea. She tweaks one line and submits it.'],['Wednesday','She drops the workshop deck into Compass instead of emailing it round. Compass spots a date that clashes with what was agreed.'],['Friday','The digest tells her what was agreed this week. No status call needed.']]},
  {n:'Priya', r:'Transformation', img:'s4', d:[['Monday','Her Needs you list shows one idea to accept and one spec to approve.'],['Tuesday','The spec arrives already drafted and checked against policy. She reviews rather than writes.'],['Wednesday','The model risk flag is cleared. She approves, and the status page and Teams update by themselves.'],['Thursday','A 15-minute review of anything stuck past its target date.']]},
  {n:'Kasia', r:'IT business analyst', img:'s6', d:[['Monday','She runs a Ready check on a newly agreed spec. It finds a missing response-time target.'],['Monday','Arjun, the tech lead, adds the target. The check passes.'],['Tuesday','Compass drafts three Jira stories. Each one links back to its spec.'],['Any day','"Why are we building this?" always has an answer.']]},
  {n:'Wei', r:'IT developer', img:'s1', d:[['Monday','He hits a TODO about covenant checks and asks Compass instead of pinging three people.'],['Monday','The answer is Agreed, with the decision behind it.'],['Wednesday','Something isn\'t covered. Compass raises a question with the right owner.'],['Thursday','The answer comes back and is recorded for the next person who asks.']]}];
@@ -292,7 +293,7 @@ const QA = [
 const qs = $('#qs'), thread = $('#thread');
 QA.forEach((x, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.textContent = x.q; b.onclick = () => ask(i); qs.appendChild(b); });
 function ask(i){ const x = QA[i]; [...qs.children].forEach((b, k) => b.setAttribute('aria-pressed', String(i === k)));
-  thread.innerHTML = `<div class="me">@compass ${esc(x.q)}</div><div class="bot"><div class="who">${markSvg}CCM Compass</div>${x.a.map(a => `<p><span class="lbl ${a[0]}">${a[1]}</span> ${esc(a[2])}</p>`).join('')}<div class="srcs">${x.s.map(s => `<span class="src">${esc(s)}</span>`).join('')}</div></div>`; }
+  thread.innerHTML = `<div class="me">${esc(x.q)}</div><div class="bot"><div class="who">${markSvg}CCM Compass</div>${x.a.map(a => `<p><span class="lbl ${a[0]}">${a[1]}</span> ${esc(a[2])}</p>`).join('')}<div class="srcs">${x.s.map(s => `<span class="src">${esc(s)}</span>`).join('')}</div></div>`; }
 </script>
 </body>
 </html>

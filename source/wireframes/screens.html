@@ -222,4 +222,72 @@
 <div class="callout" style="left:980px;top:150px;max-width:330px"><b>Teams tells, Compass keeps</b>The channel is for nudges. The record lives in Compass, so nothing gets lost in the scroll.</div>
 </section>
 
+
+<!-- S8: The Compass window (main interface) -->
+<section class="screen" id="s8"><style>
+#s8 .nav{width:250px;background:var(--white);border-right:1px solid var(--line);padding:14px 0;display:flex;flex-direction:column}
+#s8 .search{margin:4px 14px 12px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--mute)}
+#s8 .nl{display:flex;justify-content:space-between;padding:8px 18px;font-size:13.5px}
+#s8 .nl.on{background:var(--green-t);color:var(--green);font-weight:600}
+#s8 .convo{flex:1;display:flex;flex-direction:column;background:var(--paper);min-width:0}
+#s8 .chead{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--line);background:var(--white)}
+#s8 .chead b{font-size:15px;font-weight:600}
+#s8 .cmsgs{flex:1;padding:22px 28px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+#s8 .cmsgs .bot{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+#s8 .chips{display:flex;gap:8px;padding:0 28px 10px}
+#s8 .chip{font-size:12.5px;border:1px solid var(--line);background:var(--white);border-radius:999px;padding:5px 12px;color:var(--ink)}
+#s8 .composer{margin:0 28px 20px;background:var(--white)}
+#s8 .right{width:300px;background:var(--white);border-left:1px solid var(--line);padding:16px 0}
+#s8 .rh{font-size:13px;font-weight:600;padding:6px 18px 8px;display:flex;justify-content:space-between}
+#s8 .task{margin:0 14px 10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.4}
+#s8 .task small{display:block;color:var(--mute);font-size:12px;margin:2px 0 8px}
+#s8 .task .btn{padding:5px 10px;font-size:12px}
+#s8 .ms{display:flex;justify-content:space-between;padding:6px 18px;font-size:13px}
+</style><div class="win">
+<div class="titlebar"><div class="dots"><i></i><i></i><i></i></div>Visual Studio Code</div>
+<div class="body">
+<div class="activity"><div class="ic"></div><div class="ic"></div><div class="ic on"></div></div>
+<div class="main"><div class="tabs"><div class="tab on">CCM Compass</div></div>
+<div style="flex:1;display:flex;min-height:0">
+<div class="nav">
+<div class="proj"><span><b>FAA, Financial Analysis Agents</b></span><span class="note">Switch</span></div>
+<div class="search">Search the record</div>
+<div class="nl on"><span>Ask Compass</span></div>
+<div class="nl"><span>Ideas</span><span class="count">6</span></div>
+<div class="nl"><span>Specs</span><span class="count">15</span></div>
+<div class="nl"><span>Decisions</span><span class="count">9</span></div>
+<div class="nl"><span>Open questions</span><span class="count">3</span></div>
+<div class="nl"><span>Evidence</span><span class="count">42</span></div>
+<div class="nl"><span>Status</span></div>
+</div>
+<div class="convo">
+<div class="chead"><b>Ask Compass</b><span class="note">Answers come only from the FAA record</span></div>
+<div class="cmsgs">
+<div class="me"><span class="who">Grace, business</span>Is covenant data in scope for phase 1? The kickoff deck says yes.</div>
+<div class="bot"><div class="bothead"><span class="mark"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M12 2l4 10-4 10-4-10z" fill="#fff"/></svg></span>CCM Compass</div>
+<div><span class="lbl l-agreed">Agreed</span>No. Phase 1 uses financial statements and facility data only. Covenant data moves to phase 2.</div>
+<div class="srcs"><span class="src">DEC-007, agreed 3 Nov by Grace</span><span class="src">SPEC-004</span></div>
+<div><span class="lbl l-mention">Mentioned only</span>The kickoff deck (18 Oct) lists covenant data. It was written before the decision.</div>
+<div class="srcs"><span class="src">Kickoff deck, slide 9</span></div>
+<div><span class="lbl l-question">Open question</span>Which markets join the pilot is still open with you, raised 2 days ago.</div>
+<div class="btns"><span class="btn">Open DEC-007</span><span class="btn">Answer Q-012</span></div>
+</div>
+</div>
+<div class="chips"><span class="chip">Ask</span><span class="chip">New idea</span><span class="chip">Raise a question</span><span class="chip">Add evidence</span></div>
+<div class="composer"><span>Ask anything about FAA, or describe a problem</span><span>Copilot model</span></div>
+</div>
+<div class="right">
+<div class="rh"><span>Needs you</span><span class="count hot">2</span></div>
+<div class="task">Confirm acceptance criteria for SPEC-015: Ratios behind the credit summary<small>From Priya, today</small><span class="btn pri">Review</span></div>
+<div class="task">Answer Q-012: Which markets join the pilot?<small>Asked by Kasia, 2 days ago</small><span class="btn">Answer</span></div>
+<div class="rh" style="margin-top:10px"><span>Milestones</span></div>
+<div class="ms"><span>M1 Data agreed</span><span class="lbl l-agreed">Done</span></div>
+<div class="ms"><span>M2 Specs signed off</span><span class="lbl l-proposed">At risk</span></div>
+<div class="ms"><span>M3 Pilot live</span><span class="note">15 Mar</span></div>
+</div>
+</div></div>
+</div></div>
+<div class="callout" style="left:340px;top:540px"><b>Its own window</b>Compass opens as a full tab: the record, a chat and your to-dos side by side. No developer tools needed.</div>
+<div class="callout" style="left:1110px;top:500px"><b>Same model, nothing to install</b>It uses the Copilot model and GitHub sign-in already on the laptop.</div>
+</section>
 </body></html>
