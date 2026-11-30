@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.650
+This is CCM Compass.
+
+2
+00:00:02.800 --> 00:00:11.050
+A simple new way for business, transformation and IT to agree what we build for our AI products.
+
+3
+00:00:11.200 --> 00:00:15.650
+Today, what we've agreed lives in too many places.
+
+4
+00:00:15.800 --> 00:00:19.850
+Decks, Confluence, Jira, Teams chats, OneDrive, and people's memories.
+
+5
+00:00:20.000 --> 00:00:25.250
+So we ask the same questions again, and chase people for status.
+
+6
+00:00:25.400 --> 00:00:30.850
+And sometimes we build on a decision that changed weeks ago.
+
+7
+00:00:31.000 --> 00:00:33.850
+Compass rests on one rule.
+
+8
+00:00:34.000 --> 00:00:37.650
+If it isn't marked Agreed, it isn't agreed.
+
+9
+00:00:37.800 --> 00:00:43.250
+We can still talk anywhere. We just agree in one place.
+
+10
+00:00:43.400 --> 00:00:48.250
+Compass lives inside the VS Code Copilot we already use.
+
+11
+00:00:48.400 --> 00:00:51.250
+You type @compass in Copilot Chat.
+
+12
+00:00:51.400 --> 00:00:57.650
+There's no new app, no new login, and nobody needs to learn git.
+
+13
+00:00:57.800 --> 00:01:01.450
+Every piece of work takes four steps.
+
+14
+00:01:01.600 --> 00:01:05.650
+An idea. A spec. Agreed. Then ready for Jira.
+
+15
+00:01:05.800 --> 00:01:11.650
+Compass writes the first draft of each step. People review and decide.
+
+16
+00:01:11.800 --> 00:01:14.450
+Here's Grace from Business.
+
+17
+00:01:14.600 --> 00:01:22.250
+Analysts can't see which ratios drove the credit summary that FAA writes, so they re-check everything by hand.
+
+18
+00:01:22.400 --> 00:01:26.050
+She describes the problem in her own words.
+
+19
+00:01:26.200 --> 00:01:32.450
+Compass asks two questions, and drafts a one-page idea for Priya to review.
+
+20
+00:01:32.600 --> 00:01:37.050
+Priya, our product owner in Transformation, accepts the idea.
+
+21
+00:01:37.200 --> 00:01:43.250
+Compass drafts the spec, and checks it against model risk, data, compliance and security.
+
+22
+00:01:43.400 --> 00:01:52.250
+One flag goes to Tom in model risk: agent-written analysis needs agreed review criteria. He sees it early, before anyone builds.
+
+23
+00:01:52.400 --> 00:01:58.250
+Once Tom clears it, Priya approves it from her Needs you list.
+
+24
+00:01:58.400 --> 00:02:01.250
+Approval updates everything by itself.
+
+25
+00:02:01.400 --> 00:02:04.650
+The Teams channel gets a short note.
+
+26
+00:02:04.800 --> 00:02:12.650
+And the status page refreshes, so nobody has to chase anyone to find out where we are.
+
+27
+00:02:12.800 --> 00:02:16.850
+Kasia, our business analyst, runs a Ready check.
+
+28
+00:02:17.000 --> 00:02:19.850
+It spots a missing response-time target.
+
+29
+00:02:20.000 --> 00:02:27.050
+Once that's filled in, Compass drafts the Jira stories, each linked back to its spec.
+
+30
+00:02:27.200 --> 00:02:32.050
+Wei, a developer, asks Compass before he asks a person.
+
+31
+00:02:32.200 --> 00:02:37.050
+He gets an answer in seconds, with the decision behind it.
+
+32
+00:02:37.200 --> 00:02:41.850
+And a note that an old deck says otherwise.
+
+33
+00:02:42.000 --> 00:02:44.850
+Each thing has one home.
+
+34
+00:02:45.000 --> 00:02:49.050
+Agreements live in Compass. Sensitive files stay in OneDrive.
+
+35
+00:02:49.200 --> 00:02:54.250
+Delivery stays in Jira. And Teams is just for nudges.
+
+36
+00:02:54.400 --> 00:03:01.250
+We'll start with two live projects: FAA, our financial analysis agents, and the Pricing Agent.
+
+37
+00:03:01.400 --> 00:03:06.650
+We bring in their existing material, and agree a first version together.
+
+38
+00:03:06.800 --> 00:03:13.450
+Then we run an eight-week pilot, and decide together whether to roll it out.
+
+39
+00:03:13.600 --> 00:03:16.250
+Meetings decide. Compass remembers.
+
+40
+00:03:16.400 --> 00:03:22.650
+Thanks for watching. The proposal and the interactive overview have all the detail.

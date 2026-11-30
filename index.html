@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCM Compass: one place to agree what we build</title>
+<style>
+@font-face{font-family:"DM Sans";src:url("assets/DMSans.ttf") format("truetype");font-weight:100 1000;font-display:swap}
+:root{--paper:#F6F7F9;--white:#fff;--ink:#172033;--slate:#5A6577;--mute:#7C8595;--line:#DCE1E8;--line2:#E9ECF1;
+--green:#0B6B5D;--green-t:#E3F2EE;--amber:#9A5800;--amber-t:#FFF1DC;--blue:#2B59C3;--blue-t:#E7EDFA;--grey-t:#EEF0F3;--red:#A33A2B;--red-t:#FBE9E6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",system-ui,"Segoe UI",sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.narrow{max-width:720px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(246,247,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
+.mark{width:26px;height:26px;border-radius:7px;background:var(--green);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+nav.links{display:flex;gap:20px;font-size:14.5px;flex-wrap:wrap}
+nav.links a{color:var(--slate);text-decoration:none}
+nav.links a:hover{color:var(--ink)}
+section{padding:88px 0;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.04;letter-spacing:-.025em;margin:0 0 22px;font-weight:600;max-width:900px}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;letter-spacing:-.015em;margin:0 0 14px;font-weight:600}
+h3{font-size:19px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 14px}
+.lead{font-size:20px;color:var(--slate);max-width:680px}
+.muted{color:var(--slate)}
+.small{font-size:14px;color:var(--mute)}
+.lbl{display:inline-block;font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.l-agreed{background:var(--green-t);color:var(--green)}
+.l-proposed{background:var(--amber-t);color:var(--amber)}
+.l-mention{background:var(--grey-t);color:var(--slate)}
+.l-question{background:var(--blue-t);color:var(--blue)}
+/* hero */
+.hero{padding:96px 0 80px}
+.rule{margin-top:44px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;font-size:22px;font-weight:500}
+.stamp{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--green);color:var(--green);border-radius:10px;padding:6px 14px;font-weight:600;cursor:pointer;background:var(--white);font:inherit;font-size:20px}
+.stamp[aria-pressed="false"]{border-color:var(--line);color:var(--mute)}
+/* compare */
+.switch{display:inline-flex;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:4px;margin:20px 0 28px}
+.switch button{font:inherit;font-size:15px;border:0;background:none;padding:9px 18px;border-radius:7px;cursor:pointer;color:var(--slate)}
+.switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.scene{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:30px;min-height:360px}
+.q{font-size:20px;font-weight:600;margin-bottom:22px}
+.scatter{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.frag{border:1px dashed #C4CBD6;border-radius:10px;padding:14px 16px;font-size:15px;background:var(--paper)}
+.frag b{display:block;font-size:13px;color:var(--slate);margin-bottom:4px;font-weight:600}
+.verdict{margin-top:22px;display:flex;gap:28px;flex-wrap:wrap;font-size:15px;color:var(--slate)}
+.verdict strong{display:block;font-size:30px;color:var(--ink);line-height:1.1}
+.answer{max-width:640px}
+.answer .row{display:flex;gap:10px;align-items:baseline;margin-bottom:12px}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.src{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:3px 9px;color:var(--slate);background:var(--paper)}
+/* flow */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:28px 0 22px}
+.step{font:inherit;text-align:left;border:1px solid var(--line);background:var(--white);border-radius:12px;padding:16px 18px;cursor:pointer;color:var(--ink)}
+.step .n{font-size:13px;color:var(--mute)}
+.step .t{font-size:19px;font-weight:600}
+.step[aria-selected="true"]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:var(--green-t)}
+.panel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:28px}
+.panel dl{margin:0}
+.panel dt{font-size:13.5px;font-weight:600;color:var(--slate);margin-top:14px}
+.panel dt:first-child{margin-top:0}
+.panel dd{margin:2px 0 0}
+.shot{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+/* people */
+.people{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 22px}
+.person{font:inherit;border:1px solid var(--line);background:var(--white);border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--ink);font-size:15px}
+.person small{color:var(--mute);margin-left:4px}
+.person[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.person[aria-selected="true"] small{color:#B9C1CE}
+.day{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.day li{position:relative;padding:0 0 18px 22px}
+.day li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--white);border:2px solid var(--green)}
+.day time{display:block;font-size:13.5px;color:var(--mute);font-weight:600}
+/* chat sim */
+.sim{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:28px;margin-top:26px}
+.chips{display:flex;flex-direction:column;gap:10px}
+.chip{font:inherit;text-align:left;border:1px solid var(--line);background:var(--white);border-radius:10px;padding:12px 14px;cursor:pointer;font-size:15.5px;color:var(--ink)}
+.chip[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-t)}
+.chatbox{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px;min-height:300px;display:flex;flex-direction:column;gap:14px}
+.me{align-self:flex-end;max-width:90%;background:var(--blue-t);color:#1C3D86;border-radius:12px 12px 3px 12px;padding:10px 14px;font-size:15.5px}
+.bot{font-size:15.5px}
+.bothead{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--slate);margin-bottom:8px}
+.bot p{margin:0 0 10px}
+.empty{margin:auto;text-align:center;color:var(--mute);max-width:320px}
+/* places */
+.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.place{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:20px}
+.place.main{grid-column:span 3;border:2px solid var(--green);display:flex;gap:18px;align-items:center}
+.place h3{font-size:17px}
+/* timeline */
+.tl{margin-top:28px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:26px 26px 18px;overflow-x:auto}
+.tlgrid{min-width:760px;display:grid;grid-template-columns:150px repeat(14,minmax(0,1fr));row-gap:12px;align-items:center;font-size:14px}
+.tlgrid .wk{font-size:12.5px;color:var(--mute);text-align:center}
+.bar{height:26px;border-radius:6px;display:flex;align-items:center;padding:0 10px;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden}
+.b-build{background:var(--grey-t);color:var(--ink)}
+.b-on{background:var(--amber-t);color:var(--amber)}
+.b-pilot{background:var(--green-t);color:var(--green)}
+.diamond{justify-self:center;width:14px;height:14px;background:var(--ink);transform:rotate(45deg)}
+/* asks + faq */
+.asks{counter-reset:a;list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.asks li{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.asks li span{display:block;font-size:14px;color:var(--mute)}
+details{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:0 20px;margin-bottom:10px}
+summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mute);font-weight:400;font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding-bottom:12px}
+.startsteps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:st}
+.startsteps li{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:20px;counter-increment:st}
+.startsteps li::before{content:counter(st);display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-weight:600;align-items:center;justify-content:center;margin-bottom:12px}
+.startsteps p{margin:0;font-size:15.5px}
+@media (max-width:820px){.startsteps{grid-template-columns:1fr}}
+footer{padding:48px 0 64px;color:var(--slate);font-size:15px}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (max-width:820px){
+ section{padding:64px 0}
+ nav.links{display:none}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panel,.sim{grid-template-columns:1fr}
+ .places{grid-template-columns:1fr}.place.main{grid-column:auto;flex-direction:column;align-items:flex-start}
+ .asks{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="brand"><span class="mark"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l4 10-4 10-4-10z" fill="#fff"/></svg></span>CCM Compass</div>
+<nav class="links" aria-label="Sections"><a href="#today">Today</a><a href="#flow">How it works</a><a href="#people">Your day</a><a href="#try">Try it</a><a href="#watch">Watch</a><a href="#start">Getting started</a><a href="#faq">Questions</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+<h1>One place to agree what we build.</h1>
+<p class="lead">Our AI products are shaped by business, transformation and IT together. Today, what we've agreed is spread across decks, chats, Confluence, Jira and people's memories. CCM Compass gives us one trusted record, inside the VS Code Copilot we already use.</p>
+<div class="rule">
+<span>If it isn't marked</span>
+<button class="stamp" id="stamp" aria-pressed="true" type="button">Agreed</button>
+<span id="ruleTail">it isn't agreed.</span>
+</div>
+<p class="small" style="margin-top:14px">Click the label to see what changes.</p>
+</div></section>
+
+<section id="watch"><div class="wrap">
+<h2>The three-minute version</h2>
+<p class="lead">Prefer to watch? This walks through a normal week with Compass, using FAA as the example.</p>
+<video controls preload="metadata" poster="assets/poster.jpg" style="width:100%;border-radius:14px;border:1px solid var(--line);margin-top:20px;background:#fff">
+<source src="video/ccm-compass.mp4" type="video/mp4">
+<track kind="captions" src="video/ccm-compass.vtt" srclang="en" label="English">
+</video>
+</div></section>
+
+<section id="today"><div class="wrap">
+<h2>The same question, two ways</h2>
+<p class="lead">A developer wants to know if covenant data is in scope for phase 1 of FAA, our financial analysis agents.</p>
+<div class="switch" role="group" aria-label="Compare">
+<button type="button" aria-pressed="true" data-mode="today">Today</button>
+<button type="button" aria-pressed="false" data-mode="compass">With Compass</button>
+</div>
+<div class="scene" id="scene" aria-live="polite"></div>
+</div></section>
+
+<section id="flow"><div class="wrap">
+<h2>Four steps from idea to Jira</h2>
+<p class="lead">Every piece of work follows the same path. Compass does the first draft; people review and decide.</p>
+<div class="steps" role="tablist" aria-label="Steps" id="steps"></div>
+<div class="panel" id="stepPanel" role="tabpanel"></div>
+</div></section>
+
+<section id="people"><div class="wrap">
+<h2>What your week looks like</h2>
+<p class="lead">Pick a role. The people are illustrative; the situations won't be.</p>
+<div class="people" role="tablist" aria-label="Roles" id="peopleTabs"></div>
+<div class="panel" id="personPanel" role="tabpanel"></div>
+</div></section>
+
+<section id="try"><div class="wrap">
+<h2>Ask Compass</h2>
+<p class="lead">Compass answers only from what's been recorded, shows where each answer came from, and says so when it doesn't know.</p>
+<div class="sim">
+<div class="chips" id="chips"></div>
+<div class="chatbox" id="chatbox" aria-live="polite"><div class="empty">Pick a question to see how Compass answers.</div></div>
+</div>
+<p class="small" style="margin-top:14px">Example content for illustration.</p>
+</div></section>
+
+<section id="where"><div class="wrap">
+<h2>Everything has one home</h2>
+<p class="lead">Nothing gets copied into two places and left to drift.</p>
+<div class="places">
+<div class="place main"><span class="mark" style="width:44px;height:44px;border-radius:11px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l4 10-4 10-4-10z" fill="#fff"/></svg></span>
+<div><h3>CCM Compass project space</h3><p class="muted" style="margin:0">Ideas, specs, decisions, open questions and text copies of evidence. The source of truth for what's agreed. It's a private GitHub repository underneath, but nobody needs to open it.</p></div></div>
+<div class="place"><h3>OneDrive</h3><p class="muted" style="margin:0">Sensitive and original files. Compass links to them and never copies them in full.</p></div>
+<div class="place"><h3>Jira</h3><p class="muted" style="margin:0">Delivery work after handover. Every story links back to its spec.</p></div>
+<div class="place"><h3>Teams</h3><p class="muted" style="margin:0">Nudges and the Friday digest. Not the record.</p></div>
+</div>
+</div></section>
+
+<section id="start"><div class="wrap">
+<h2>How we'll start</h2>
+<p class="lead">Two live projects first: FAA and the Pricing Agent. Nothing changes for anyone else until we've learned from them.</p>
+<ol class="startsteps">
+<li><h3>Bring in what exists</h3><p class="muted">Decks, Confluence pages, Jira and meeting notes come in as evidence, each linked to its original.</p></li>
+<li><h3>Agree a first version together</h3><p class="muted">Compass drafts the current scope, decisions and open questions, and lists where old sources disagree. Business, Transformation and IT settle them in a workshop.</p></li>
+<li><h3>Run an eight-week pilot</h3><p class="muted">From an agreed date, the rule applies on both projects. We track repeat questions, time from idea to agreed spec, and rework after build starts.</p></li>
+<li><h3>Decide together</h3><p class="muted">Roll out to more CCM teams, change what didn't work, or stop. Everything is plain text, so stopping costs very little.</p></li>
+</ol>
+</div></section>
+
+<section id="faq"><div class="wrap narrow">
+<h2>Questions people ask</h2>
+<details><summary>Do I need to learn git?</summary><p>No. You use Copilot Chat and the Compass sidebar. Compass handles everything underneath.</p></details>
+<details><summary>Is this another place to check?</summary><p>It replaces several. Teams nudges you when something needs you, and the status page answers "where are we?" without anyone updating it.</p></details>
+<details><summary>What happens to Confluence and our existing decks?</summary><p>They stay where they are as history, and Compass links to them. New agreements happen in Compass. For FAA and the Pricing Agent, we'll bring existing material in and agree a first version together in a workshop.</p></details>
+<details><summary>Can Compass approve things on its own?</summary><p>No. Compass drafts, checks and reminds. Only people approve, and GitHub enforces who can approve what.</p></details>
+<details><summary>What if Compass doesn't know the answer?</summary><p>It says so and raises the question with the right owner. When they answer, it's recorded for everyone.</p></details>
+<details><summary>Is our data safe?</summary><p>Sensitive files stay in OneDrive with their current access. Compass uses only the Copilot model HSBC has already approved, and each project space is private to its team.</p></details>
+<details><summary>What if we stop using it?</summary><p>Everything is plain text with full history, so nothing is lost or locked in.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>CCM Compass: a proposal for how business, transformation and IT agree what we build. People and examples are illustrative. December 2026.</p>
+</div></footer>
+
+<script>
+const IMG = {s1:"assets/s1.jpg",s2:"assets/s2.jpg",s3:"assets/s3.jpg",s4:"assets/s4.jpg",s5:"assets/s5.jpg",s6:"assets/s6.jpg",s7:"assets/s7.jpg"};
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const mark = '<span class="mark" style="width:22px;height:22px;border-radius:6px"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l4 10-4 10-4-10z" fill="#fff"/></svg></span>';
+
+/* hero stamp */
+const stamp = $('#stamp'), tail = $('#ruleTail');
+stamp.addEventListener('click', () => {
+  const on = stamp.getAttribute('aria-pressed') === 'true';
+  stamp.setAttribute('aria-pressed', String(!on));
+  stamp.textContent = on ? 'Mentioned in a deck' : 'Agreed';
+  tail.textContent = on ? "it's history, not a decision." : "it isn't agreed.";
+});
+
+/* today vs compass */
+const scenes = {
+  today: `<div class="q">"Is covenant data in scope for phase 1?"</div>
+  <div class="scatter">
+   <div class="frag"><b>Kickoff deck, October</b>Lists covenant data as a phase 1 source.</div>
+   <div class="frag"><b>Teams chat, 2 November</b>"I think we parked covenants? Check with Grace."</div>
+   <div class="frag"><b>Confluence page</b>Last edited 6 weeks ago. Doesn't mention covenants.</div>
+   <div class="frag"><b>Workshop call, 3 November</b>Decided to move it to phase 2. Not written down.</div>
+   <div class="frag"><b>Jira epic</b>Has a story for covenant checks.</div>
+   <div class="frag"><b>Grace's inbox</b>The answer, if you can reach her.</div>
+  </div>
+  <div class="verdict"><div><strong>2 days</strong>to get an answer</div><div><strong>3 people</strong>interrupted</div><div><strong>1 story</strong>built on an old deck</div></div>`,
+  compass: `<div class="q">"Is covenant data in scope for phase 1?"</div>
+  <div class="answer">
+   <div class="bothead">${mark}CCM Compass</div>
+   <div class="row"><span class="lbl l-agreed">Agreed</span><span>No. Phase 1 uses financial statements and facility data only. Covenant data moves to phase 2.</span></div>
+   <div class="srcs"><span class="src">DEC-007, agreed 3 Nov by Grace</span><span class="src">SPEC-004</span></div>
+   <div class="row"><span class="lbl l-mention">Mentioned only</span><span>The October kickoff deck still lists covenant data. It was written before the decision.</span></div>
+   <div class="row"><span class="lbl l-question">Open question</span><span>The Jira story for covenant checks has no agreed spec. I've asked Kasia whether to close it.</span></div>
+  </div>
+  <div class="verdict"><div><strong>Seconds</strong>to get an answer</div><div><strong>Nobody</strong>interrupted</div><div><strong>1 stray story</strong>caught early</div></div>`
+};
+const sceneEl = $('#scene');
+function setScene(m){ sceneEl.innerHTML = scenes[m]; sceneEl.classList.remove('fade'); void sceneEl.offsetWidth; sceneEl.classList.add('fade');
+  document.querySelectorAll('.switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m))); }
+document.querySelectorAll('.switch button').forEach(b => b.addEventListener('click', () => setScene(b.dataset.mode)));
+setScene('today');
+
+/* flow */
+const steps = [
+ {t:'Idea', who:'Anyone raises it. The product owner from Transformation accepts or declines.', compass:'Asks the questions an analyst would, then drafts a one-page idea: problem, outcome, who is affected, constraints, open questions.', people:'Describe the problem in plain words and correct the draft.', img:'s2', alt:'Grace raises an idea in Copilot Chat and Compass drafts it'},
+ {t:'Spec', who:'The product owner reviews. Business confirms acceptance criteria. Policy owners clear flags. The tech lead advises on higher-risk items.', compass:'Drafts the spec from the accepted idea and checks it against model risk, data, compliance and security checklists.', people:'Review rather than write. Resolve flags with the named policy owner.', img:'s3', alt:'A draft spec with policy checks, one flagged for model risk'},
+ {t:'Agreed', who:'The product owner approves.', compass:'Records the approval, updates the status page and tells the Teams channel.', people:'Approve, or ask for changes.', img:'s4', alt:'Priya approves a spec from her Needs you list'},
+ {t:'Ready for Jira', who:'The BA, with the tech lead.', compass:'Checks nothing is missing, then drafts Jira stories that link back to the spec.', people:'Close any gaps and create the stories.', img:'s6', alt:'The Ready check finds one gap before handover to Jira'}
+];
+const stepsEl = $('#steps'), stepPanel = $('#stepPanel');
+steps.forEach((s,i) => { const b = document.createElement('button'); b.className='step'; b.type='button'; b.setAttribute('role','tab');
+  b.innerHTML = `<div class="n">Step ${i+1}</div><div class="t">${s.t}</div>`; b.onclick = () => setStep(i); stepsEl.appendChild(b); });
+function setStep(i){ const s = steps[i];
+  [...stepsEl.children].forEach((b,j) => b.setAttribute('aria-selected', String(i===j)));
+  stepPanel.innerHTML = `<dl><dt>Who</dt><dd>${s.who}</dd><dt>What Compass does</dt><dd>${s.compass}</dd><dt>What people do</dt><dd>${s.people}</dd></dl><img class="shot" src="${IMG[s.img]}" alt="${s.alt}">`;
+  stepPanel.classList.remove('fade'); void stepPanel.offsetWidth; stepPanel.classList.add('fade'); }
+setStep(0);
+
+/* people */
+const people = [
+ {n:'Grace', r:'Business', img:'s2', day:[['Monday','Analysts can\'t see which ratios drove the credit summary FAA writes. Grace types the problem into Copilot Chat in her own words.'],['Monday, ten minutes later','Compass asks two questions and drafts the idea. She tweaks one line and submits it.'],['Wednesday','She drops the workshop deck into chat instead of emailing it round. Compass spots a date that clashes with what was agreed.'],['Friday','The digest tells her what was agreed this week. No status call needed.']]},
+ {n:'Priya', r:'Transformation, product owner', img:'s4', day:[['Monday','Her Needs you list shows one idea to accept and one spec to approve.'],['Tuesday','The spec arrives already drafted and checked against policy. She reviews rather than writes.'],['Wednesday','Model risk clears its flag. She approves, and the status page and Teams update by themselves.'],['Thursday','Fifteen-minute weekly review of anything stuck past its target date.']]},
+ {n:'Kasia', r:'IT business analyst', img:'s6', day:[['Monday','She runs a Ready check on a newly agreed spec. It finds a missing response-time target.'],['Monday afternoon','Arjun, the tech lead, adds the target. The check passes.'],['Tuesday','Compass drafts three Jira stories. Each one links back to its spec.'],['Any day','"Why are we building this?" now always has an answer.']]},
+ {n:'Wei', r:'IT developer', img:'s1', day:[['Monday','He hits a TODO about covenant checks and asks Compass instead of pinging three people.'],['Monday, seconds later','The answer is Agreed, with the decision behind it.'],['Wednesday','Something isn\'t covered. Compass raises a question with the right owner.'],['Thursday','The answer comes back and is recorded for the next person who asks.']]},
+ {n:'Tom', r:'Model risk', img:'s3', day:[['Tuesday','He gets a flag only because a spec involves agent-written analysis.'],['Tuesday','He sees it before anything is built, comments in one place and clears it.'],['Later','His decision sits next to the spec, so nobody has to ask him again.']]},
+];
+const tabs = $('#peopleTabs'), pp = $('#personPanel');
+people.forEach((p,i) => { const b = document.createElement('button'); b.className='person'; b.type='button'; b.setAttribute('role','tab');
+  b.innerHTML = `${p.n}<small>${p.r}</small>`; b.onclick = () => setPerson(i); tabs.appendChild(b); });
+function setPerson(i){ const p = people[i];
+  [...tabs.children].forEach((b,j) => b.setAttribute('aria-selected', String(i===j)));
+  pp.innerHTML = `<div><h3 style="margin-bottom:16px">${p.n}, ${p.r}</h3><ul class="day">${p.day.map(d => `<li><time>${d[0]}</time>${esc(d[1])}</li>`).join('')}</ul></div><img class="shot" src="${IMG[p.img]}" alt="Compass as ${p.n} sees it">`;
+  pp.classList.remove('fade'); void pp.offsetWidth; pp.classList.add('fade'); }
+setPerson(0);
+
+/* chat sim */
+const qa = [
+ {q:'Where are we on FAA?', a:[['agreed','Specs are in review. 9 agreed, 2 waiting for Priya. Next milestone: specs signed off on 12 December.'],['question','Two blockers: access approval for limits data (CDO office, open 9 days) and review criteria for agent-written analysis (Priya, open 4 days).']], s:['Status page, updated today','M2','Q-011','Q-009']},
+ {q:'Is covenant data in scope for phase 1?', a:[['agreed','No. Phase 1 uses financial statements and facility data only. Covenant data moves to phase 2.'],['mention','The October kickoff deck still lists covenant data. It was written before the decision.']], s:['DEC-007','SPEC-004','Kickoff deck, 18 Oct']},
+ {q:'When does the FAA pilot go live?', a:[['agreed','15 April. It moved from 15 March after the November workshop, approved by Priya.']], s:['M3','Workshop notes, 26 Nov']},
+ {q:'Will analysts see which ratios drove the credit summary?', a:[['proposed','That\'s covered by SPEC-015, which is waiting for Priya\'s approval. Model risk has already cleared it.']], s:['SPEC-015','IDEA-034']},
+ {q:'Which markets join the Pricing Agent pilot?', a:[['question','Nobody has decided yet. Grace owns this question; it\'s been open for 2 days. I\'ll tell you when it\'s answered.']], s:['Q-013']}
+];
+const L = {agreed:['l-agreed','Agreed'],proposed:['l-proposed','Proposed'],mention:['l-mention','Mentioned only'],question:['l-question','Open question']};
+const chips = $('#chips'), box = $('#chatbox');
+qa.forEach((x,i) => { const b = document.createElement('button'); b.className='chip'; b.type='button'; b.setAttribute('aria-pressed','false'); b.textContent = x.q; b.onclick = () => ask(i); chips.appendChild(b); });
+function ask(i){ const x = qa[i];
+  [...chips.children].forEach((b,j) => b.setAttribute('aria-pressed', String(i===j)));
+  box.innerHTML = `<div class="me">@compass ${esc(x.q)}</div><div class="bot fade"><div class="bothead">${mark}CCM Compass</div>${x.a.map(a => `<p><span class="lbl ${L[a[0]][0]}">${L[a[0]][1]}</span> ${esc(a[1])}</p>`).join('')}<div class="srcs">${x.s.map(s => `<span class="src">${esc(s)}</span>`).join('')}</div></div>`; }
+
+</script>
+</body>
+</html>
