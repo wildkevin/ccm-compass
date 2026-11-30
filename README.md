@@ -10,11 +10,15 @@ The rule it supports: **if it isn't marked Agreed, it isn't agreed.**
 
 | Branch | What's in it |
 |---|---|
-| `main` | The extension code (coming soon) |
+| `main` | The extension code and the build docs |
 | `gh-pages` | The public overview page and explainer video, served by GitHub Pages |
 
 Keeping the site on its own branch means page and video updates never mix with code changes.
 
+## Building it
+
+Everything a developer or coding agent needs is in [`AGENTS.md`](AGENTS.md) and [`docs/`](docs/README.md): product brief, functional spec, architecture, data model, copy guidelines, wireframes and templates.
+
 ## Status
 
-Concept stage. The overview page and video explain the idea; the extension code will land here next.
+Concept stage, heading into a four-week pilot with FAA and Pricing Agent.
