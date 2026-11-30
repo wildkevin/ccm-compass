@@ -5,8 +5,9 @@ Reference screens in `docs/images/` (illustrative content, FAA example). The dar
 
 | File | Screen | Feature |
 |---|---|---|
-| `s1-ask.png` | Sidebar + `@compass` answer with labels and sources | F1, F2 |
-| `s2-idea.png` | Idea drafted from plain words | F4 |
+| `s8-home.png` | **The Compass window (main interface):** record, conversation, Needs you | F0, F2, F3, F7 |
+| `s1-ask.png` | Developer entry: `@compass` answer in Copilot Chat | F2 |
+| `s2-idea.png` | Idea drafted from plain words (shown in Copilot Chat; same card in the window) | F4 |
 | `s3-spec.png` | Spec draft with policy checks panel | F5 |
 | `s4-needs-you.png` | Needs you list and approval view | F7 |
 | `s5-status.png` | Status view | F3 |
@@ -14,6 +15,11 @@ Reference screens in `docs/images/` (illustrative content, FAA example). The dar
 | `s7-teams.png` | Teams notifications and digest | F10 |
 
 Interactive reference: the overview page on the `gh-pages` branch shows the labels, the four steps and example answers.
+
+## Window layout
+- Three panes: record (about 250px), conversation (flexible), Needs you and milestones (about 300px). Below 1000px wide, the right pane folds into a "Needs you" button in the header.
+- Answers and drafts are cards in the conversation, never raw markdown dumps.
+- One primary button per card, in the Agreed green, and only for the action the user is allowed to take.
 
 ## Visual tokens
 Match VS Code theming (use theme colours for surfaces and text). Use these only for meaning:
@@ -52,4 +58,4 @@ Labels are pills with sentence-case text, never icons alone. Provide dark-theme 
 | Nothing recorded | "Nothing recorded on this yet. Want me to raise a question with Priya?" |
 | Conflict found in new evidence | "Slide 9 says April 2027, but REQ-014 (Agreed) says 15 March. Draft a proposal to update it?" |
 | Not allowed to approve | Hide the button; show "Waiting for Priya" |
-| Model unavailable | "Copilot isn't available right now. You can still browse the record in the sidebar." |
+| Model unavailable | "Copilot isn't available right now. You can still browse the record and your to-dos." |

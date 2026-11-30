@@ -1,7 +1,7 @@
 # Product brief
 
 ## One line
-CCM Compass gives business, transformation and IT one place to raise ideas, agree requirements and see where things stand, inside the VS Code Copilot everyone already has.
+CCM Compass gives business, transformation and IT one place to raise ideas, agree requirements and see where things stand, in its own window inside VS Code, using the Copilot everyone already has. No new app to install or approve.
 
 ## The problem
 Requirements for the CCM AI products live in decks, Confluence, Jira, Teams chats, OneDrive, email and people's memories. As a result:

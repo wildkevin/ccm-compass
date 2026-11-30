@@ -16,7 +16,7 @@ Start with [`../AGENTS.md`](../AGENTS.md), then read in this order:
 | [Glossary](glossary.md) | Terms |
 
 Supporting material:
-- `images/` – wireframes `s1`–`s7` (PNG) and `wireframes.html` for inspecting layout and copy.
+- `images/` – wireframes: `s8-home.png` is the main Compass window; `s1`–`s7` show individual flows (some through the Copilot Chat entry). `wireframes.html` has the source for inspecting layout and copy.
 - `templates/` – starting files for ideas, specs, decisions, questions, evidence and policy checklists.
 - The `gh-pages` branch – the overview page and explainer video shown to stakeholders. Treat them as the intended experience.
 

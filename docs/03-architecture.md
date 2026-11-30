@@ -3,9 +3,10 @@
 ```mermaid
 flowchart LR
   subgraph Laptop[Each laptop: VS Code + Copilot]
-    P["@compass chat participant"]
-    S[Compass sidebar]
+    W["Compass window (webview panel, main UI)"]
+    P["@compass chat participant (developer extra)"]
     T[LM tools for agent mode]
+    CORE[Compass core: retrieval, labels, proposals]
     C[Local converters: docx/pptx/xlsx/pdf to md]
     M[Copilot model via vscode.lm]
   end
@@ -18,19 +19,23 @@ flowchart LR
   OD[(OneDrive: originals)]
   TM[Teams channel]
   J[Jira]
-  P & S & T -->|GitHub REST via VS Code auth| R
-  P --> M
-  C --> P
+  W & P & T --> CORE
+  CORE -->|GitHub REST via VS Code auth| R
+  CORE --> M
+  C --> CORE
   R --> A --> TM
-  P -. link only .-> OD
-  P -->|stories with spec ID| J
+  CORE -. link only .-> OD
+  CORE -->|stories with spec ID| J
 ```
 
 ## Components
 
 | Component | Tech | Notes |
 |---|---|---|
-| Extension | TypeScript, VS Code API | `vscode.chat.createChatParticipant('ccm.compass', …)`, `vscode.lm.selectChatModels`, `vscode.lm.registerTool`, tree views + one webview |
+| Core | TypeScript, no UI code | Retrieval, answer validation, labels, proposal creation, policy checks. Everything the UIs call. Unit-tested. |
+| Compass window | `vscode.window.createWebviewPanel` (restorable via `registerWebviewPanelSerializer`), plain HTML/CSS/TS or a small framework (Preact/Lit) bundled with esbuild | Talks to the core through typed `postMessage` events only; never calls GitHub or the model directly. Strict CSP, local resources only. |
+| Chat entry | `vscode.chat.createChatParticipant('ccm.compass', …)`, `vscode.lm.registerTool` | Thin adapters over the core. Optional: activate only if Copilot Chat is installed. |
+| Model | `vscode.lm.selectChatModels` from the extension host | Works for the window and chat alike; model calls stay in the extension host. |
 | Auth | `vscode.authentication.getSession('github' or 'github-enterprise', ['repo'])` | Setting `compass.githubProvider` and `compass.githubUri` for enterprise hosts |
 | Storage | One private GitHub repo per product ("project space") | Markdown + YAML frontmatter; see `docs/04-data-model.md` |
 | Proposals | Branch + commit + pull request via REST, created by the extension | Users never see git terms |
@@ -41,6 +46,18 @@ flowchart LR
 | Conversion | Bundled JS libraries (e.g. mammoth for docx, a pptx text extractor over JSZip, SheetJS for xlsx, pdf.js for pdf) | Runs offline on the laptop |
 | Retrieval | Local index of the project space (keyword/BM25 over chunks + IDs), rebuilt on pull | No external vector service; small corpora |
 | Model | Copilot model via `vscode.lm`; prefer a pinned model family, fall back to default | Respect user consent prompts |
+
+## Window and core messages
+
+The webview sends user intents; the extension host answers with view models. Keep the protocol small and typed (`src/shared/messages.ts`):
+
+| From window | From extension |
+|---|---|
+| `ask {text}` | `answer {parts:[{label,text,sources}], actions}` (streamed) |
+| `draftIdea {text}` / `submitIdea {draft}` | `draft {kind, fields}` / `submitted {id, proposalUrl}` |
+| `raiseQuestion {...}` / `addEvidence {file}` | `progress {...}` / `conflicts {...}` |
+| `open {id}` / `approve {id}` / `requestChanges {id, comment}` | `item {...}` / `needsYou {...}` / `status {...}` |
+| `switchProject {id}` | `project {...}` |
 
 ## Repos
 
