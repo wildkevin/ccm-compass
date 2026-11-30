@@ -1,0 +1,74 @@
+CCM Compass explainer: narration script
+
+How to use this script
+- Generate one audio file per scene, named scene01.wav to scene13.wav (mp3 is fine too).
+- Read each scene's lines in order, with a short natural pause between lines.
+- Target length is a guide. Slightly longer or shorter is fine: I'll fit the video to your audio.
+- Pronunciation: 'FAA' is read 'F A A'. 'Jira' is 'jeer-ah'. 'git' rhymes with 'bit'.
+- Tone: calm, warm, conversational. Not salesy.
+
+SCENE 01  |  Title  |  target about 11 seconds
+This is CCM Compass.
+A simple new way for business, transformation and IT to agree what we build for our AI products.
+
+SCENE 02  |  The problem  |  target about 20 seconds
+Today, what we've agreed lives in too many places.
+Decks, Confluence, Jira, Teams chats, OneDrive, and people's memories.
+So we ask the same questions again, and chase people for status.
+And sometimes we build on a decision that changed weeks ago.
+
+SCENE 03  |  The rule  |  target about 12 seconds
+Compass rests on one rule.
+If it isn't marked Agreed, it isn't agreed.
+We can still talk anywhere. We just agree in one place.
+
+SCENE 04  |  Where it lives  |  target about 14 seconds
+Compass lives inside the VS Code Copilot we already use.
+You type at compass in Copilot Chat.
+There's no new app, no new login, and nobody needs to learn git.
+
+SCENE 05  |  The flow  |  target about 14 seconds
+Every piece of work takes four steps.
+An idea. A spec. Agreed. Then ready for Jira.
+Compass writes the first draft of each step. People review and decide.
+
+SCENE 06  |  Grace, Business  |  target about 21 seconds
+Here's Grace from Business.
+Analysts can't see which ratios drove the credit summary that FAA writes, so they re-check everything by hand.
+She describes the problem in her own words.
+Compass asks two questions, and drafts a one-page idea for Priya to review.
+
+SCENE 07  |  Priya, Transformation  |  target about 25 seconds
+Priya, our product owner in Transformation, accepts the idea.
+Compass drafts the spec, and checks it against model risk, data, compliance and security.
+One check flags that agent-written analysis needs agreed review criteria, so it's sorted out early, before anyone builds.
+Once the flag is cleared, Priya approves it from her Needs you list.
+
+SCENE 08  |  Everyone stays informed  |  target about 14 seconds
+Approval updates everything by itself.
+The Teams channel gets a short note.
+And the status page refreshes, so nobody has to chase anyone to find out where we are.
+
+SCENE 09  |  Kasia, BA  |  target about 14 seconds
+Kasia, our business analyst, runs a Ready check.
+It spots a missing response-time target.
+Once that's filled in, Compass drafts the Jira stories, each linked back to its spec.
+
+SCENE 10  |  Wei, developer  |  target about 15 seconds
+Wei, a developer, asks Compass before he asks a person.
+He gets an answer in seconds, with the decision behind it.
+And a note that an old deck says otherwise.
+
+SCENE 11  |  One home for everything  |  target about 12 seconds
+Each thing has one home.
+Agreements live in Compass. Sensitive files stay in OneDrive.
+Delivery stays in Jira. And Teams is just for nudges.
+
+SCENE 12  |  How we'll start  |  target about 19 seconds
+We'll start with two live projects: FAA, our financial analysis agents, and the Pricing Agent.
+We bring in their existing material, and agree a first version together.
+Then we run a four-week pilot, and decide together whether to roll it out.
+
+SCENE 13  |  Close  |  target about 9 seconds
+Meetings decide. Compass remembers.
+Thanks for watching. The proposal and the interactive overview have all the detail.

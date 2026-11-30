@@ -1,0 +1,320 @@
+[
+ {
+  "id": "01",
+  "title": "Title",
+  "items": [
+   {
+    "f": "frames/01_0.jpg",
+    "v": "title",
+    "t": "This is CCM Compass.",
+    "d": 2.8
+   },
+   {
+    "f": "frames/01_1.jpg",
+    "v": "title",
+    "t": "A simple new way for business, transformation and IT to agree what we build for our AI products.",
+    "d": 8.4
+   }
+  ]
+ },
+ {
+  "id": "02",
+  "title": "The problem",
+  "items": [
+   {
+    "f": "frames/02_0.jpg",
+    "v": "problem",
+    "t": "Today, what we've agreed lives in too many places.",
+    "d": 4.6000000000000005
+   },
+   {
+    "f": "frames/02_1.jpg",
+    "v": "problem",
+    "t": "Decks, Confluence, Jira, Teams chats, OneDrive, and people's memories.",
+    "d": 4.2
+   },
+   {
+    "f": "frames/02_2.jpg",
+    "v": "problem",
+    "t": "So we ask the same questions again, and chase people for status.",
+    "d": 5.4
+   },
+   {
+    "f": "frames/02_3.jpg",
+    "v": "problem",
+    "t": "And sometimes we build on a decision that changed weeks ago.",
+    "d": 5.6
+   }
+  ]
+ },
+ {
+  "id": "03",
+  "title": "The rule",
+  "items": [
+   {
+    "f": "frames/03_0.jpg",
+    "v": "rule",
+    "t": "Compass rests on one rule.",
+    "d": 3.0
+   },
+   {
+    "f": "frames/03_1.jpg",
+    "v": "rule",
+    "t": "If it isn't marked Agreed, it isn't agreed.",
+    "d": 3.8
+   },
+   {
+    "f": "frames/03_2.jpg",
+    "v": "rule",
+    "t": "We can still talk anywhere. We just agree in one place.",
+    "d": 5.6
+   }
+  ]
+ },
+ {
+  "id": "04",
+  "title": "Where it lives",
+  "items": [
+   {
+    "f": "frames/04_0.jpg",
+    "v": "img:s1",
+    "t": "Compass lives inside the VS Code Copilot we already use.",
+    "d": 5.0
+   },
+   {
+    "f": "frames/04_1.jpg",
+    "v": "img:s1",
+    "t": "You type at-compass in Copilot Chat.",
+    "d": 3.0
+   },
+   {
+    "f": "frames/04_2.jpg",
+    "v": "img:s1",
+    "t": "There's no new app, no new login, and nobody needs to learn git.",
+    "d": 6.3999999999999995
+   }
+  ]
+ },
+ {
+  "id": "05",
+  "title": "The flow",
+  "items": [
+   {
+    "f": "frames/05_0.jpg",
+    "v": "flow",
+    "t": "Every piece of work takes four steps.",
+    "d": 3.8
+   },
+   {
+    "f": "frames/05_1.jpg",
+    "v": "flow",
+    "t": "An idea. A spec. Agreed. Then ready for Jira.",
+    "d": 4.2
+   },
+   {
+    "f": "frames/05_2.jpg",
+    "v": "flow",
+    "t": "Compass writes the first draft of each step. People review and decide.",
+    "d": 6.0
+   }
+  ]
+ },
+ {
+  "id": "06",
+  "title": "Grace, Business",
+  "items": [
+   {
+    "f": "frames/06_0.jpg",
+    "v": "img:s2",
+    "t": "Here's Grace from Business.",
+    "d": 2.8
+   },
+   {
+    "f": "frames/06_1.jpg",
+    "v": "img:s2",
+    "t": "Analysts can't see which ratios drove the credit summary that FAA writes, so they re-check everything by hand.",
+    "d": 7.8
+   },
+   {
+    "f": "frames/06_2.jpg",
+    "v": "img:s2",
+    "t": "She describes the problem in her own words.",
+    "d": 3.8
+   },
+   {
+    "f": "frames/06_3.jpg",
+    "v": "img:s2",
+    "t": "Compass asks two questions, and drafts a one-page idea for Priya to review.",
+    "d": 6.3999999999999995
+   }
+  ]
+ },
+ {
+  "id": "07",
+  "title": "Priya, Transformation",
+  "items": [
+   {
+    "f": "frames/07_0.jpg",
+    "v": "img:s3",
+    "t": "Priya, our product owner in Transformation, accepts the idea.",
+    "d": 4.6000000000000005
+   },
+   {
+    "f": "frames/07_1.jpg",
+    "v": "img:s3",
+    "t": "Compass drafts the spec, and checks it against model risk, data, compliance and security.",
+    "d": 6.2
+   },
+   {
+    "f": "frames/07_2.jpg",
+    "v": "img:s3",
+    "t": "One check flags that agent-written analysis needs agreed review criteria, so it's sorted out early, before anyone builds.",
+    "d": 7.8
+   },
+   {
+    "f": "frames/07_3.jpg",
+    "v": "img:s4",
+    "t": "Once the flag is cleared, Priya approves it from her Needs you list.",
+    "d": 6.3999999999999995
+   }
+  ]
+ },
+ {
+  "id": "08",
+  "title": "Everyone stays informed",
+  "items": [
+   {
+    "f": "frames/08_0.jpg",
+    "v": "img:s7",
+    "t": "Approval updates everything by itself.",
+    "d": 3.0
+   },
+   {
+    "f": "frames/08_1.jpg",
+    "v": "img:s7",
+    "t": "The Teams channel gets a short note.",
+    "d": 3.4
+   },
+   {
+    "f": "frames/08_2.jpg",
+    "v": "img:s5",
+    "t": "And the status page refreshes, so nobody has to chase anyone to find out where we are.",
+    "d": 8.0
+   }
+  ]
+ },
+ {
+  "id": "09",
+  "title": "Kasia, BA",
+  "items": [
+   {
+    "f": "frames/09_0.jpg",
+    "v": "img:s6",
+    "t": "Kasia, our business analyst, runs a Ready check.",
+    "d": 4.2
+   },
+   {
+    "f": "frames/09_1.jpg",
+    "v": "img:s6",
+    "t": "It spots a missing response-time target.",
+    "d": 3.0
+   },
+   {
+    "f": "frames/09_2.jpg",
+    "v": "img:s6",
+    "t": "Once that's filled in, Compass drafts the Jira stories, each linked back to its spec.",
+    "d": 7.199999999999999
+   }
+  ]
+ },
+ {
+  "id": "10",
+  "title": "Wei, developer",
+  "items": [
+   {
+    "f": "frames/10_0.jpg",
+    "v": "img:s1",
+    "t": "Wei, a developer, asks Compass before he asks a person.",
+    "d": 5.0
+   },
+   {
+    "f": "frames/10_1.jpg",
+    "v": "img:s1",
+    "t": "He gets an answer in seconds, with the decision behind it.",
+    "d": 5.0
+   },
+   {
+    "f": "frames/10_2.jpg",
+    "v": "img:s1",
+    "t": "And a note that an old deck says otherwise.",
+    "d": 4.8
+   }
+  ]
+ },
+ {
+  "id": "11",
+  "title": "One home for everything",
+  "items": [
+   {
+    "f": "frames/11_0.jpg",
+    "v": "places",
+    "t": "Each thing has one home.",
+    "d": 3.0
+   },
+   {
+    "f": "frames/11_1.jpg",
+    "v": "places",
+    "t": "Agreements live in Compass. Sensitive files stay in OneDrive.",
+    "d": 4.2
+   },
+   {
+    "f": "frames/11_2.jpg",
+    "v": "places",
+    "t": "Delivery stays in Jira. And Teams is just for nudges.",
+    "d": 5.199999999999999
+   }
+  ]
+ },
+ {
+  "id": "12",
+  "title": "How we'll start",
+  "items": [
+   {
+    "f": "frames/12_0.jpg",
+    "v": "plan",
+    "t": "We'll start with two live projects: FAA, our financial analysis agents, and the Pricing Agent.",
+    "d": 7.0
+   },
+   {
+    "f": "frames/12_1.jpg",
+    "v": "plan",
+    "t": "We bring in their existing material, and agree a first version together.",
+    "d": 5.4
+   },
+   {
+    "f": "frames/12_2.jpg",
+    "v": "plan",
+    "t": "Then we run a four-week pilot, and decide together whether to roll it out.",
+    "d": 6.8
+   }
+  ]
+ },
+ {
+  "id": "13",
+  "title": "Close",
+  "items": [
+   {
+    "f": "frames/13_0.jpg",
+    "v": "close",
+    "t": "Meetings decide. Compass remembers.",
+    "d": 2.8
+   },
+   {
+    "f": "frames/13_1.jpg",
+    "v": "close",
+    "t": "Thanks for watching. The proposal and the interactive overview have all the detail.",
+    "d": 6.3999999999999995
+   }
+  ]
+ }
+]

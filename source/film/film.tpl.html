@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>CCM Compass film</title>
+<link rel="stylesheet" href="../wireframes/wire.css">
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#F6F7F9}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#F6F7F9;font-family:"DM Sans";color:#172033}
+.scene{position:absolute;inset:0;overflow:hidden;display:none}
+.camwrap{position:absolute;inset:0;overflow:hidden;background:#E9ECF1}
+.persp{position:absolute;inset:0;perspective-origin:960px 540px}
+.page{position:absolute;left:0;top:0;width:1440px;height:900px;transform-style:preserve-3d;box-shadow:0 30px 80px rgba(23,32,51,.14)}
+.page .screen{position:absolute;left:0;top:0}
+.callout{display:none!important}
+.ov{position:absolute;pointer-events:none}
+#cap{position:absolute;left:0;right:0;bottom:0;height:250px;display:flex;align-items:flex-end;justify-content:center;padding:0 140px 56px;box-sizing:border-box;
+ background:linear-gradient(to top,rgba(246,247,249,.97) 0,rgba(246,247,249,.9) 45%,rgba(246,247,249,0) 100%);z-index:50}
+#capt{font:500 56px/1.22 "DM Sans";color:#172033;text-align:center;max-width:1640px;letter-spacing:-.005em}
+#dip{position:absolute;inset:0;background:#F6F7F9;z-index:60;opacity:0}
+.mk{display:inline-flex;align-items:center;justify-content:center;background:#0B6B5D}
+.pill{display:inline-block;font-weight:600;border-radius:999px;padding:6px 20px;white-space:nowrap}
+.frag2{position:absolute;background:#fff;border:2px dashed #C4CBD6;border-radius:18px;padding:26px 30px;font-size:30px;line-height:1.35;box-shadow:0 10px 30px rgba(23,32,51,.08)}
+.frag2 b{display:block;font-size:22px;color:#5A6577;margin-bottom:8px;font-weight:600}
+.doc{position:absolute;background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(23,32,51,.07)}
+.doc i{position:absolute;left:40px;height:14px;border-radius:7px;background:#E3E7EC}
+.stepc{position:absolute;width:340px;height:430px;border-radius:20px;background:#fff;box-sizing:border-box;padding:34px 32px}
+.tile{position:absolute;background:#fff;border:1px solid #DCE1E8;border-radius:22px;box-shadow:0 12px 34px rgba(23,32,51,.09);display:flex;align-items:center;gap:22px;padding:26px 30px;box-sizing:border-box}
+.tcard{position:absolute;width:420px;height:250px;background:#fff;border:1px solid #DCE1E8;border-radius:20px;box-shadow:0 14px 40px rgba(23,32,51,.10);padding:30px 32px;box-sizing:border-box}
+</style></head>
+<body><div id="stage">
+
+<!-- S01 title -->
+<div class="scene" id="sc01">
+ <div style="position:absolute;left:0;right:0;top:250px;display:flex;flex-direction:column;align-items:center">
+  <div id="t1mark" class="mk" style="width:112px;height:112px;border-radius:28px;margin-bottom:46px"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M12 2l4 10-4 10-4-10z" fill="#fff"/></svg></div>
+  <div id="t1h" style="display:flex;gap:.28em;font-weight:600;font-size:150px;letter-spacing:-.03em;line-height:1"><span>CCM</span><span>Compass</span></div>
+  <div id="t1s" style="display:flex;gap:.3em;font-size:48px;color:#5A6577;margin-top:34px"><span>One</span><span>place</span><span>to</span><span>agree</span><span>what</span><span>we</span><span>build.</span></div>
+ </div>
+</div>
+
+<!-- S02 problem: multiplane -->
+<div class="scene" id="sc02" style="background:#EEF0F3">
+ <div id="p2bg" style="position:absolute;inset:0;filter:blur(2px) saturate(.9);opacity:.85">
+  <div class="doc" style="left:120px;top:120px;width:620px;height:760px"><i style="top:60px;width:300px;background:#C9D0D9"></i><i style="top:110px;width:480px"></i><i style="top:150px;width:420px"></i><i style="top:190px;width:500px"></i><i style="top:260px;width:380px"></i><i style="top:300px;width:460px"></i></div>
+  <div class="doc" style="left:900px;top:60px;width:560px;height:680px"><i style="top:60px;width:260px;background:#C9D0D9"></i><i style="top:110px;width:440px"></i><i style="top:150px;width:400px"></i><i style="top:190px;width:470px"></i></div>
+  <div class="doc" style="left:1620px;top:160px;width:600px;height:720px"><i style="top:60px;width:280px;background:#C9D0D9"></i><i style="top:110px;width:450px"></i><i style="top:150px;width:390px"></i></div>
+  <div class="doc" style="left:2380px;top:90px;width:560px;height:700px"><i style="top:60px;width:240px;background:#C9D0D9"></i><i style="top:110px;width:420px"></i></div>
+ </div>
+ <div id="p2mid" style="position:absolute;left:0;top:0">
+  <div class="frag2" style="left:170px;top:300px;width:400px"><b>Kickoff deck, October</b>Covenant data is in phase 1.</div>
+  <div class="frag2" style="left:610px;top:380px;width:400px"><b>Teams chat</b>"I think we parked it? Check with Grace."</div>
+  <div class="frag2" style="left:1050px;top:290px;width:400px"><b>Confluence page</b>Last edited six weeks ago.</div>
+  <div class="frag2" style="left:1490px;top:390px;width:400px"><b>Workshop call</b>Moved to phase 2. Not written down.</div>
+  <div class="frag2" style="left:1930px;top:300px;width:400px"><b>Jira</b>A story already exists for it.</div>
+  <div class="frag2" style="left:2370px;top:385px;width:400px"><b>Grace's inbox</b>The answer, if you can reach her.</div>
+ </div>
+ <div id="p2fg" style="position:absolute;left:0;top:0;filter:blur(3px)">
+  <div class="frag2" style="left:1300px;top:690px;width:360px;opacity:.9"><b>Email thread</b>Re: Re: Fwd: scope?</div>
+  <div class="frag2" style="left:2500px;top:640px;width:360px;opacity:.9"><b>OneDrive</b>scope_v7_FINAL(2).pptx</div>
+ </div>
+ <div style="position:absolute;left:0;top:0;right:0;height:210px;background:linear-gradient(#EEF0F3 60%,rgba(238,240,243,0))"></div><div style="position:absolute;left:120px;top:96px;font-size:60px;font-weight:600;letter-spacing:-.015em">Six places. Three different answers.</div>
+</div>
+
+<!-- S03 rule -->
+<div class="scene" id="sc03">
+ <div id="r3t" style="position:absolute;left:0;right:0;top:270px;text-align:center;font-weight:600;font-size:116px;line-height:1.12;letter-spacing:-.025em">
+  <div>If it isn't marked <span style="position:relative;display:inline-block;color:#0B6B5D">Agreed<svg id="r3svg" width="430" height="48" viewBox="0 0 430 48" style="position:absolute;left:-14px;bottom:-26px;overflow:visible"><defs><clipPath id="r3clip"><rect id="r3rect" x="0" y="-20" width="0" height="80"/></clipPath></defs><path id="r3path" fill="#0B6B5D" fill-opacity=".85" clip-path="url(#r3clip)"/></svg></span>,</div>
+  <div>it isn't agreed.</div>
+ </div>
+ <div id="r3l" style="position:absolute;left:0;right:0;top:640px;display:flex;justify-content:center;gap:28px;font-size:30px">
+  <span class="pill" style="background:#E3F2EE;color:#0B6B5D">Agreed</span><span class="pill" style="background:#FFF1DC;color:#9A5800">Proposed</span><span class="pill" style="background:#EEF0F3;color:#5A6577">Mentioned only</span><span class="pill" style="background:#E7EDFA;color:#2B59C3">Open question</span>
+ </div>
+</div>
+
+<!-- S04 spotlight on composer (s1) -->
+<div class="scene" id="sc04"><div class="camwrap"><div class="persp"><div class="page">{{S1}}
+ <div class="ov" id="h4slot"></div><div class="ov" id="h4card"></div><div class="ov" id="h4note"></div>
+</div></div></div>
+ <div class="ov" id="h4spot" style="inset:0"></div><div class="ov" id="h4spot2" style="inset:0"></div>
+</div>
+
+<!-- S05 four steps -->
+<div class="scene" id="sc05">
+ <div style="position:absolute;left:196px;top:120px;font-size:60px;font-weight:600;letter-spacing:-.015em">Four steps, every time</div>
+ <div id="f5row"></div>
+</div>
+
+<!-- S06 idea (s2) -->
+<div class="scene" id="sc06"><div class="camwrap"><div class="persp"><div class="page">{{S2}}</div></div></div></div>
+
+<!-- S07 spec (s3) then approve (s4) -->
+<div class="scene" id="sc07">
+ <div class="camwrap" id="c7a"><div class="persp"><div class="page">{{S3}}<div class="ov" id="b7"></div><div class="ov" id="scan7"></div><div class="ov" id="pulse7"></div></div></div></div>
+ <div class="camwrap" id="c7b" style="display:none"><div class="persp"><div class="page">{{S4}}<div class="ov" id="stamp7"><span class="pill" style="background:#E3F2EE;color:#0B6B5D;font-size:22px;padding:5px 16px">Agreed</span></div></div></div></div>
+</div>
+
+<!-- S08 teams (s7) then status (s5) -->
+<div class="scene" id="sc08">
+ <div class="camwrap" id="c8a"><div class="persp"><div class="page">{{S7}}</div></div></div>
+ <div class="camwrap" id="c8b" style="display:none"><div class="persp"><div class="page">{{S5}}</div></div></div>
+</div>
+
+<!-- S09 ready (s6) -->
+<div class="scene" id="sc09"><div class="camwrap"><div class="persp"><div class="page">{{S6}}</div></div></div></div>
+
+<!-- S10 cursor flyover (s1) -->
+<div class="scene" id="sc10"><div class="camwrap"><div class="persp"><div class="page">{{S1}}
+ <div class="ov" id="rip10" style="width:30px;height:30px;border-radius:50%;border:3px solid #2B59C3;box-sizing:border-box"></div>
+ <svg class="ov" id="cur10" viewBox="0 0 24 24" width="30" height="30" style="filter:drop-shadow(0 3px 5px rgba(23,32,51,.45));transform-origin:0 0"><path d="M4 2 L4 19 L9 14.4 L12.2 21.5 L15.4 20 L12.2 13 L19 12.6 Z" fill="#fff" stroke="#172033" stroke-width="1.1"/></svg>
+</div></div></div></div>
+
+<!-- S11 hub flip -->
+<div class="scene" id="sc11" style="background:#E9ECF1">
+ <div id="h11persp" style="position:absolute;inset:0;perspective:1800px;perspective-origin:960px 540px">
+  <div id="h11card" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform-style:preserve-3d">
+   <div id="h11front" style="position:absolute;inset:0;backface-visibility:hidden;background:#EEF0F3">
+    <div class="frag2" style="left:220px;top:250px;width:420px"><b>Kickoff deck</b>Covenant data is in phase 1.</div>
+    <div class="frag2" style="left:760px;top:180px;width:420px"><b>Teams chat</b>"Check with Grace."</div>
+    <div class="frag2" style="left:1300px;top:280px;width:420px"><b>Confluence</b>Last edited six weeks ago.</div>
+    <div class="frag2" style="left:480px;top:560px;width:420px"><b>Workshop call</b>Not written down.</div>
+    <div class="frag2" style="left:1040px;top:600px;width:420px"><b>Jira</b>A story already exists.</div>
+   </div>
+   <div id="h11back" style="position:absolute;inset:0;backface-visibility:hidden;transform:rotateY(180deg);background:#F6F7F9">
+    <svg id="h11svg" width="1920" height="1080" style="position:absolute;left:0;top:0"></svg>
+    <div class="tile" id="h11hub" style="left:700px;top:330px;width:520px;height:250px;border:3px solid #0B6B5D;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px">
+     <div style="display:flex;align-items:center;gap:18px"><span class="mk" style="width:64px;height:64px;border-radius:16px"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 2l4 10-4 10-4-10z" fill="#fff"/></svg></span><span style="font-size:44px;font-weight:600">CCM Compass</span></div>
+     <div style="font-size:26px;color:#5A6577;line-height:1.35">Ideas, specs, decisions and open questions. What's agreed.</div>
+    </div>
+    <div class="tile" id="h11a" style="left:150px;top:385px;width:380px;height:140px"><div><div style="font-size:36px;font-weight:600">OneDrive</div><div style="font-size:23px;color:#5A6577">Original files</div></div></div>
+    <div class="tile" id="h11b" style="left:1390px;top:225px;width:380px;height:140px"><div><div style="font-size:36px;font-weight:600">Jira</div><div style="font-size:23px;color:#5A6577">Delivery, linked to specs</div></div></div>
+    <div class="tile" id="h11c" style="left:1390px;top:545px;width:380px;height:140px"><div><div style="font-size:36px;font-weight:600">Teams</div><div style="font-size:23px;color:#5A6577">Nudges and the digest</div></div></div>
+   </div>
+  </div>
+ </div>
+ <div id="h11bloom" class="ov" style="inset:0;background:radial-gradient(900px 700px at 50% 50%,rgba(255,255,255,1),rgba(255,255,255,.6) 50%,rgba(255,255,255,0));opacity:0"></div>
+</div>
+
+<!-- S12 timeline -->
+<div class="scene" id="sc12">
+ <div id="t12zoom" style="position:absolute;inset:0;transform-origin:50% 58%"><div id="t12world" style="position:absolute;left:0;top:0;height:1080px"></div></div>
+ <div style="position:absolute;left:120px;top:96px;font-size:60px;font-weight:600;letter-spacing:-.015em">How we'll start</div>
+</div>
+
+<!-- S13 outro -->
+<div class="scene" id="sc13">
+ <div id="o13cam" style="position:absolute;inset:0;transform-origin:50% 45%">
+  <div class="camwrap" id="o13bg"><div class="persp"><div class="page">{{S5}}</div></div></div>
+  <div class="ov" style="inset:0;background:radial-gradient(1200px 800px at 50% 48%,rgba(246,247,249,.86),rgba(246,247,249,.6) 60%,rgba(246,247,249,.4))"></div>
+  <div id="o13els" class="ov" style="inset:0"></div>
+  <div id="o13stage" class="ov" style="inset:0;background:radial-gradient(760px 420px at 50% 47%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);opacity:0"></div>
+  <div id="o13dust" class="ov" style="inset:0"></div>
+  <div id="o13word" style="position:absolute;left:0;right:0;top:372px;text-align:center;font-weight:600;font-size:104px;line-height:1.12;letter-spacing:-.025em"></div>
+  <div id="o13rule" class="ov" style="top:640px;height:4px;border-radius:2px;background:#0B6B5D"></div>
+  <div id="o13sweep" class="ov" style="top:0;height:1080px;width:520px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9) 45%,rgba(255,255,255,.9) 55%,transparent);transform:rotate(12deg)"></div>
+ </div>
+</div>
+
+<div id="cap"><div id="capt"></div></div>
+<div id="dip"></div>
+</div>
+<script>{{JS}}</script>
+</body></html>
