@@ -9,6 +9,7 @@ You are building **CCM Compass**, a VS Code extension that gives business, trans
 5. `docs/05-ux-and-copy.md`: how it looks and how it talks (with wireframes in `docs/images/`)
 6. `docs/06-policy-checks.md`, `docs/07-answer-quality.md`, `docs/08-onboarding-existing-projects.md`
 7. `docs/09-build-order.md`: what to build first, and when a slice is done
+8. `docs/10-pilot-measures.md`: how the pilot is judged, and the small exports that support it
 
 ## Non-negotiables
 

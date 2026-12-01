@@ -13,6 +13,7 @@ Start with [`../AGENTS.md`](../AGENTS.md), then read in this order:
 | [07 Answer quality](07-answer-quality.md) | Cite-or-don't-answer, retrieval, eval set |
 | [08 Onboarding existing projects](08-onboarding-existing-projects.md) | Importing FAA and Pricing Agent history |
 | [09 Build order](09-build-order.md) | Slices and definition of done |
+| [10 Pilot measures](10-pilot-measures.md) | Baseline, success and stop criteria, who checks, and the exports the extension provides |
 | [Glossary](glossary.md) | Terms |
 
 Supporting material:

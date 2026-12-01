@@ -136,6 +136,9 @@ For existing projects; see `docs/08-onboarding-existing-projects.md`.
 ## F12. New project (`/new-project`) (later)
 Creates a project space from the template repo, sets CODEOWNERS from a short form, registers it, connects the Teams webhook.
 
+## F13. Pilot measures (`Compass: Export pilot stats`, `Compass: Export answer sample`)
+Local answer log, stats export and grading sheet so people outside the team can judge the pilot. Details and AC in `docs/10-pilot-measures.md`.
+
 ## Copilot agent-mode tools
 Register these with `vscode.lm.registerTool` so agent mode can use Compass without the user typing `@compass`:
 `compass_ask`, `compass_status`, `compass_raise_question`, `compass_add_evidence`, `compass_draft_idea`. Tools never approve or merge.
