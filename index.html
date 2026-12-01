@@ -135,12 +135,23 @@ footer{border-top:1px solid var(--rule);padding:36px 0 56px;color:var(--mute);fo
  .hub{display:flex;flex-direction:column;gap:12px;align-items:stretch}.wire{display:none}.stack{gap:12px}
  .scraps{height:auto;display:flex;flex-direction:column;gap:12px}.scrap{position:static;width:auto;transform:none!important}
 }
+
+.measures{width:100%;border-collapse:collapse;margin-top:40px;border-top:2px solid var(--ink);font-size:17px;line-height:1.5}
+.measures th{text-align:left;font-size:15px;font-weight:600;color:var(--slate);padding:14px 20px 14px 0;border-bottom:1px solid var(--rule)}
+.measures td{padding:18px 20px 18px 0;border-bottom:1px solid var(--rule2);vertical-align:top}
+.measures td:first-child{font-weight:600;width:30%}
+.measures td:last-child{color:var(--slate);width:28%}
+.judge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin-top:56px}
+.judge h3{font-size:21px}
+.judge ul{margin:14px 0 0;padding-left:20px;font-size:17px;line-height:1.55;color:var(--ink)}
+.judge li{margin-bottom:8px}
+@media (max-width:820px){.measures thead{display:none}.measures tr{display:block;border-bottom:1px solid var(--rule2);padding:14px 0}.measures td{display:block;width:auto!important;border:0;padding:4px 0}.judge{grid-template-columns:1fr;gap:32px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <div class="brand"><span class="mark"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l4 10-4 10-4-10z" fill="#fff"/></svg></span>CCM Compass</div>
-<nav aria-label="Sections"><a href="#watch">Watch</a><a href="#steps">How it works</a><a href="#week">Your week</a><a href="#ask">Try it</a><a href="#start">Getting started</a></nav>
+<nav aria-label="Sections"><a href="#watch">Watch</a><a href="#steps">How it works</a><a href="#week">Your week</a><a href="#ask">Try it</a><a href="#start">Getting started</a><a href="#results">Results</a></nav>
 </div></header>
 
 <main>
@@ -208,9 +219,34 @@ footer{border-top:1px solid var(--rule);padding:36px 0 56px;color:var(--mute);fo
 <ol class="start">
 <li><h3>Bring in what exists</h3><p>Decks, Confluence pages, Jira and meeting notes come in as evidence, each linked to its original.</p></li>
 <li><h3>Agree a first version</h3><p>Compass drafts the current scope and decisions, and lists where old sources disagree. A workshop settles them.</p></li>
-<li><h3>Run a four-week pilot</h3><p>The rule applies on both projects. We track repeat questions, time to an agreed spec and rework.</p></li>
+<li><h3>Run a four-week pilot</h3><p>The rule applies on both projects. We measure against a baseline taken the week before.</p></li>
 <li><h3>Decide together</h3><p>Roll out to more CCM teams, change what didn't work, or stop. Nothing is locked in.</p></li>
 </ol>
+</div></section>
+
+<section id="results"><div class="wrap">
+<div class="col"><h2>How we'll know it worked</h2><p class="lede">We'll measure today's pain in the week before the pilot, and judge the result by numbers someone outside the team collects. <span class="lbl l-proposed">Proposed</span> These targets are a starting point. Tell us if they're the wrong ones.</p></div>
+<table class="measures">
+<thead><tr><th>What we measure</th><th>The pilot is working if</th><th>Who checks</th></tr></thead>
+<tbody>
+<tr><td>Repeat questions in Teams, like "is this in scope?" or "who signed this off?"</td><td>They drop by at least half on both projects.</td><td>A delivery analyst outside the pilot team</td></tr>
+<tr><td>Time from an idea to an agreed spec</td><td>Shorter than today, with fewer rounds of back-and-forth.</td><td>A delivery analyst outside the pilot team</td></tr>
+<tr><td>Rework from misunderstood requirements: reopened stories and late changes</td><td>Fewer than in the weeks before the pilot.</td><td>QA and test leads</td></tr>
+<tr><td>How often Compass gets an answer wrong</td><td>It never points to a source that doesn't exist, and nine in ten answers are graded right.</td><td>Curators and BAs, grading a sample without knowing which answers are which</td></tr>
+<tr><td>Whether people keep using it</td><td>Most of the pilot group, business included, still use it in week four without reminders.</td><td>Usage counts, shared with everyone</td></tr>
+</tbody></table>
+<div class="judge">
+<div><h3>We'll stop or rethink if</h3><ul>
+<li>Business users have stopped opening it by week three.</li>
+<li>It cites a source that doesn't exist and we can't fix why.</li>
+<li>It adds work instead of replacing it, for example if decks still need updating as well.</li>
+</ul></div>
+<div><h3>Who else gets a say</h3><ul>
+<li>One sceptic from each of business, transformation and IT, invited from day one. Their objections are the test.</li>
+<li>Model risk and audit, asked whether a Compass record would stand as proof of what was approved.</li>
+<li>The teams outside the pilot. If they ask for it without being pushed, that's the strongest sign.</li>
+</ul></div>
+</div>
 </div></section>
 
 <section id="faq"><div class="wrap"><div class="col">
