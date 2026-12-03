@@ -5,7 +5,8 @@ One private GitHub repo per product. Only `main` holds Agreed items. Everything 
 ```
 <project-space>/
 ├── AGENTS.md            # how Copilot should behave in this repo (generated from template)
-├── project.yaml         # name, phase, curator, milestones
+├── project.yaml         # name, phase, milestones
+├── people.yaml          # people, roles, backups, who approves what (see 12-roles-and-access.md)
 ├── context/             # background, stakeholders, glossary pointers
 ├── ideas/IDEA-034.md
 ├── specs/SPEC-015.md
@@ -15,8 +16,8 @@ One private GitHub repo per product. Only `main` holds Agreed items. Everything 
 ├── policy/              # results of policy checks per spec (written by Compass)
 ├── status.md            # generated
 └── .github/
-    ├── CODEOWNERS       # section owners and policy owners
-    └── workflows/       # status, notify, policy-gate
+    ├── CODEOWNERS       # generated from people.yaml; never hand-edited
+    └── workflows/       # status, policy and approval checks
 ```
 
 ## IDs

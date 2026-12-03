@@ -2,14 +2,16 @@
 
 Build in thin slices. Each slice must be usable on its own by the pilot teams. No dates here; sequence only.
 
+**Before slice 1 (week 0):** run the proxy test, confirm GitHub seats for business users, and check which Power Automate triggers the data policy allows (`11-integrations.md`, `12-roles-and-access.md`).
+
 | Slice | What people can do | Features |
 |---|---|---|
 | 1. Read the record | Sign in, open the Compass window, pick a project, browse items, ask and get labelled, cited answers | F0, F1, F2, F3 (read-only status) |
 | 1b. Measures | Answer log from day one; stats export and answer sample | F13 |
 | 2. Propose | Draft an idea from plain words, raise a question, add evidence; all become proposals | F4, F6, F8 |
-| 3. Approve | See Needs you, approve or request changes, Agreed history recorded | F7, branch protection, CODEOWNERS |
+| 3. Approve | See Needs you, approve or request changes, Agreed history recorded; People screen and decision rights | F7, F14, branch protection, CODEOWNERS |
 | 4. Specs and checks | Turn an accepted idea into a spec, run policy checks, flags route to owners | F5, policy gate |
-| 5. Hand-off and nudges | Ready check, create Jira stories, Teams notifications and weekly digest | F9, F10 |
+| 5. Hand-off and nudges | Ready check, create Jira stories, Teams notifications via Power Automate and weekly digest | F9, F10 |
 | 6. Onboarding | Import existing material, starting record, conflict list | F11 |
 | 7. Developer extras | `@compass` in Copilot Chat and `compass_*` tools in agent mode, as thin adapters over the core | Chat entry, agent tools |
 

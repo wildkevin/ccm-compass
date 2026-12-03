@@ -31,7 +31,7 @@ Every feature below lists what the user does, what Compass does, and acceptance 
 AC
 - First use with no session prompts the standard VS Code GitHub sign-in.
 - The window header shows the current project; "Switch" lists only projects the user can read.
-- A user without access to any project sees a plain message explaining who to ask (the project's curator).
+- A user without access to any project sees a plain message explaining who to ask (the project's curator) and how to request access through the usual bank process.
 
 ## F2. Ask (composer in the window; `/ask` or free text in chat)
 Answers questions from the record only. Wireframes: `images/s8-home.png`, `images/s1-ask.png`.
@@ -103,6 +103,7 @@ AC
 ## F8. Add evidence (Add evidence chip or drop a file in the window; `/add` in chat)
 - Converts docx, pptx, xlsx, pdf, html, md and Zoom notes (md/vtt) to markdown locally.
 - Asks for (or reads) the OneDrive link of the original.
+- Also accepts a Jira key or Confluence/web link: read via REST, the CLI, or the built-in browser hand-off (`docs/11-integrations.md`).
 - Writes `evidence/<date>-<slug>.md` with provenance frontmatter via a proposal (auto-approvable evidence-only proposals are allowed by CODEOWNERS config).
 - Compares extracted statements with agreed items and lists conflicts, offering to draft a change proposal for each.
 
@@ -116,15 +117,17 @@ Wireframe: `images/s6-ready.png`.
 Checks: agreed; acceptance criteria present and confirmed by business; all policy flags cleared; non-functional requirements present (performance, availability, data retention); linked open questions closed.
 
 - Shows pass/gap per item with who can close each gap ("Ask Arjun").
-- When all pass, drafts Jira stories (title, description, acceptance criteria, `spec: SPEC-<n>` link). Creates them via Jira API if configured and permitted; otherwise copies to clipboard for the BA.
+- When all pass, drafts Jira stories (title, description, acceptance criteria, `spec: SPEC-<n>` link). Creates them via the Jira REST API with the BA's personal access token; fallback is a prefilled create-issue link or a CSV for Jira's importer (`docs/11-integrations.md`).
 
 AC
 - Stories are never created while any check fails.
 - Each story includes the spec ID and a link back.
 
-## F10. Notifications (GitHub Actions + Teams webhook)
+## F10. Notifications (Teams via Power Automate)
 Wireframe: `images/s7-teams.png`.
-- Approval needed, Agreed, question past target, Friday digest.
+- Approval needed, Agreed, question raised, question past target, Friday digest.
+- Compass never talks to Teams directly: it produces events, and a Power Automate flow posts them. Trigger options and event format: `docs/11-integrations.md`.
+- Cards only link back into Compass; they never approve.
 
 AC
 - Notifications contain no sensitive content beyond titles and IDs.
@@ -134,10 +137,13 @@ AC
 For existing projects; see `docs/08-onboarding-existing-projects.md`.
 
 ## F12. New project (`/new-project`) (later)
-Creates a project space from the template repo, sets CODEOWNERS from a short form, registers it, connects the Teams webhook.
+Creates a project space from the template repo, sets CODEOWNERS from a short form, registers it, and adds the project to the Power Automate flow's settings.
 
 ## F13. Pilot measures (`Compass: Export pilot stats`, `Compass: Export answer sample`)
 Local answer log, stats export and grading sheet so people outside the team can judge the pilot. Details and AC in `docs/10-pilot-measures.md`.
+
+## F14. People and roles (People screen)
+Add people, assign roles and backups; keeps `people.yaml` and CODEOWNERS in step. Details and AC in `docs/12-roles-and-access.md`.
 
 ## Copilot agent-mode tools
 Register these with `vscode.lm.registerTool` so agent mode can use Compass without the user typing `@compass`:

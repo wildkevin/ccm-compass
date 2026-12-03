@@ -16,3 +16,7 @@
 | Needs you | The list of items waiting for your approval or answer |
 | Ready check | Confirms a spec is Agreed, checked and complete before Jira stories are made |
 | Policy check | A spec checked against model risk, data, compliance and security checklists |
+| Decision rights | Who approves each kind of item, recorded in each project's `people.yaml` |
+| Backup | The person who can approve when a role holder is away |
+| PAT | Personal access token, used to read Jira and Confluence and create Jira stories |
+| Power Automate flow | Turns Compass events into Teams messages; Compass never talks to Teams directly |
