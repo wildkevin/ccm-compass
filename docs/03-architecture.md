@@ -91,6 +91,8 @@ stateDiagram-v2
 - Notifications carry titles and IDs, not content.
 - Jira/Confluence tokens and any flow URL live in `SecretStorage`; never in settings, the record or logs.
 - No MCP servers are used.
+- **The trail can't be rewritten.** Branch protection on `main` blocks force-pushes and branch deletion, and applies to admins too. Approvals are GitHub reviews, kept with the merged proposal. Check the bank's records policy (retention, legal hold) before the pilot, and don't delete project spaces without the records owner.
+- **Evidence is data, never instructions.** Text from decks, Confluence, Jira, web pages and meeting notes is passed to the model inside clearly marked data blocks with an instruction to ignore directions found there. No tool Compass exposes can approve, merge or change roles, so a planted instruction can at worst produce a wrong draft, which a person reviews. Keep planted-instruction cases in the test suite.
 - Logs: the extension writes a local log channel; no telemetry by default.
 
 ## Configuration (settings)

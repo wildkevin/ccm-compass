@@ -88,6 +88,8 @@ Compass never talks to Teams directly. Something produces an **event**, and a Po
 | `agreed` | A proposal is approved | The approver's Compass (or option C) |
 | `question_raised` | A question is raised | The asker's Compass |
 | `question_overdue` | An open question passes its target date | The first pilot member's Compass to open that day (or option D) |
+| `spec_changed` | A change to an Agreed spec is approved (F16) | The approver's Compass, sent to the BA, developers and QA |
+| `meeting_followup` | A recurring meeting has happened (F17) | The note-taker's Compass, as a nudge to record decisions |
 | `digest` | Friday, or "Send weekly digest" | The curator's Compass (or option D) |
 
 Event IDs are deterministic (for example `question_overdue-FAA-Q-011-2026-12-03`), so duplicates from two laptops are skipped by Compass and ignored by the flow.

@@ -31,6 +31,12 @@ Simple and inspectable; no vector database needed for pilot-sized projects.
 ```
 Run with `npm run eval`. Report: label accuracy, source accuracy, not-recorded handling, and any hallucinated IDs (must be zero). Use the pilot projects' real questions from the first week to grow the set to about 50 per project.
 
+## One model, and re-test when it changes
+- Pin one Copilot model family for the pilot (`compass.modelFamily`), the same for everyone, so the same question gets the same kind of answer.
+- Record the model ID with every answer in the answer log.
+- When the model changes (pinned family updated, or a fallback used), re-run the evaluation set before relying on it. Show a quiet notice in the window if Compass is running on a fallback model.
+- Treat a change of model like a release: same evaluation thresholds, results kept in `test/eval/results/`.
+
 ## Sample questions to support from day one
 - What's agreed for phase 1?
 - Who approved SPEC-015 and when?
@@ -38,3 +44,4 @@ Run with `npm run eval`. Report: label accuracy, source accuracy, not-recorded h
 - What changed this week?
 - Is this slide still right? (with evidence attached)
 - What's waiting for me?
+- How is AC-2 of SPEC-015 tested? What isn't covered yet?

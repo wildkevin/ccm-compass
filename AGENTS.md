@@ -12,6 +12,7 @@ You are building **CCM Compass**, a VS Code extension that gives business, trans
 8. `docs/10-pilot-measures.md`: how the pilot is judged, and the small exports that support it
 9. `docs/11-integrations.md`: Jira, Confluence, web and Teams in the bank environment
 10. `docs/12-roles-and-access.md`: access, roles and who approves what
+11. `docs/13-quality-and-testing.md`: shift-left QA, testable requirements, test scenarios
 
 ## Non-negotiables
 
@@ -21,6 +22,7 @@ You are building **CCM Compass**, a VS Code extension that gives business, trans
 - **Plain text is the record.** Everything Compass stores is markdown with YAML frontmatter in the project space. No hidden databases.
 - **Sensitive originals stay in OneDrive.** Compass stores a text copy and a link, never the original file.
 - **The Compass window is the main interface.** Business and transformation users work in it; design for them first. `@compass` in Copilot Chat and the agent-mode tools are a thin extra for developers, built on the same core. Never make a feature available only in Copilot Chat.
+- **Quality starts at the requirement.** QA reviews acceptance criteria and writes test scenarios before code, both for the products Compass records and for Compass itself.
 - **No MCP.** It's disabled on bank laptops. Reach Jira, Confluence and the web through `src/adapters/` (REST with personal access tokens, the CLI, or the built-in browser hand-off) and Teams only through Power Automate.
 - **Light by design.** It runs on each laptop, uses the Copilot model through the VS Code language model API (`vscode.lm`, which works from the window as well as from chat), and the user's GitHub sign-in. No servers, no own model hosting.
 - **Deterministic and testable.** Pure functions for parsing, labelling and state changes; unit-test them. Use the answer-quality set in `docs/07-answer-quality.md` before every release.

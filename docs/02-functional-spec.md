@@ -73,7 +73,8 @@ AC
 Wireframe: `images/s3-spec.png`.
 1. Available on accepted ideas only.
 2. Drafts `specs/SPEC-<n>.md` from the idea using `docs/templates/spec.md`.
-3. Runs every policy checklist (`docs/06-policy-checks.md`). Each check returns `cleared` or `flag` with a one-line reason.
+3. Runs every policy checklist (`docs/06-policy-checks.md`) and the testability check (`docs/13-quality-and-testing.md`). Each check returns `cleared` or `flag` with a one-line reason.
+   Acceptance criteria are drafted as Given / When / Then with at least one worked example each.
 4. Flags are routed to the checklist's named owner (CODEOWNERS for that checklist path) as review requests.
 5. Opens a proposal with the spec and the check results.
 
@@ -81,6 +82,7 @@ AC
 - The product owner cannot approve while any flag is uncleared (enforced by a required status check).
 - Every flag names its owner and reason.
 - The spec links to its idea (`idea: IDEA-<n>`).
+- QA is a required approver; the spec can't be Agreed until QA confirms testability.
 
 ## F6. Questions (Raise a question chip; `/question` in chat)
 - Creates `questions/Q-<n>.md` with asker, owner, target date (default +5 working days), and the context it came from.
@@ -95,6 +97,11 @@ Wireframe: `images/s4-needs-you.png`.
 - Lists, across all the user's projects: approvals requested from them, ideas to accept/decline, questions they own.
 - **Approve** submits a GitHub review (approve) on the proposal. Merge happens through GitHub auto-merge once required reviews and checks pass.
 - **Request changes** submits a review with comments.
+
+**Two people changing the same item.** Every proposal records the version it started from.
+- If the item changed since then and the edits don't overlap, Compass updates the proposal automatically and says so ("Priya's change to AC-3 has been included").
+- If they overlap, Compass shows both versions side by side in plain words ("Priya changed this since you started. Keep yours, keep hers, or combine?") and won't submit until the person chooses.
+- Never show git conflict text or terms.
 
 AC
 - A user who is not a required reviewer never sees an Approve button for that proposal.
@@ -114,7 +121,7 @@ AC
 
 ## F9. Ready check (button on an agreed spec; `/ready SPEC-<n>` in chat)
 Wireframe: `images/s6-ready.png`.
-Checks: agreed; acceptance criteria present and confirmed by business; all policy flags cleared; non-functional requirements present (performance, availability, data retention); linked open questions closed.
+Checks: agreed; acceptance criteria present, confirmed by business and confirmed testable by QA; every acceptance criterion covered by an agreed test scenario; all policy flags cleared; non-functional requirements present (performance, availability, data retention); linked open questions closed.
 
 - Shows pass/gap per item with who can close each gap ("Ask Arjun").
 - When all pass, drafts Jira stories (title, description, acceptance criteria, `spec: SPEC-<n>` link). Creates them via the Jira REST API with the BA's personal access token; fallback is a prefilled create-issue link or a CSV for Jira's importer (`docs/11-integrations.md`).
@@ -122,6 +129,7 @@ Checks: agreed; acceptance criteria present and confirmed by business; all polic
 AC
 - Stories are never created while any check fails.
 - Each story includes the spec ID and a link back.
+- Test issues are created alongside stories, each linking to its scenario ID, spec and story.
 
 ## F10. Notifications (Teams via Power Automate)
 Wireframe: `images/s7-teams.png`.
@@ -144,6 +152,36 @@ Local answer log, stats export and grading sheet so people outside the team can 
 
 ## F14. People and roles (People screen)
 Add people, assign roles and backups; keeps `people.yaml` and CODEOWNERS in step. Details and AC in `docs/12-roles-and-access.md`.
+
+## F15. Test scenarios (QA)
+QA drafts and owns test scenarios per spec in `tests/SPEC-<n>.md`, with Compass drafting from the acceptance criteria. Coverage gaps are shown on the spec. Details and AC in `docs/13-quality-and-testing.md`.
+
+## F16. Change impact (when an Agreed spec changes)
+- A change proposal against an Agreed spec lists what it touches: linked Jira stories and test issues (read over REST), test scenarios, dependent specs and decisions.
+- Required reviewers include QA when scenarios are affected, and the tech lead when stories are already in progress.
+- When the change is Agreed, Compass comments on each linked Jira story and test issue ("SPEC-015 changed: AC-3 updated. See …"), notifies the BA, developers and QA (event `spec_changed`), and marks affected scenarios for re-check.
+
+AC
+- No Agreed spec with linked stories changes without the impact list being shown to the approvers.
+- History shows old and new wording side by side.
+
+## F17. Record a decision (after a meeting)
+Most decisions happen in calls. Capturing one should take under a minute.
+- "Record a decision" in the window: who decided, what, why, and which items it affects. Or paste meeting notes (or a Teams transcript, where policy allows) and Compass drafts the decisions and questions it finds, all labelled Proposed.
+- Each recurring project meeting has a named note-taker in `project.yaml`. On the day of the meeting, their Needs you shows "Anything decided in today's FAA sync?"
+- A recorded decision goes through the normal approval by its named decider, so a meeting note never becomes Agreed by itself.
+
+AC
+- Drafts from notes cite the line they came from.
+- Nothing from notes is saved as Agreed without the decider's approval.
+
+## F18. Export (a way out)
+- `Compass: Export project` writes the whole record as a readable bundle: one HTML or Word file per item plus an index, with history and approvals. Optionally it publishes the same pages to a Confluence space via REST, if the curator has write access.
+- The record is plain markdown throughout, so it stays usable without Compass.
+
+AC
+- Export includes labels, approvers, dates and links for every item.
+- Exporting changes nothing in the project space.
 
 ## Copilot agent-mode tools
 Register these with `vscode.lm.registerTool` so agent mode can use Compass without the user typing `@compass`:

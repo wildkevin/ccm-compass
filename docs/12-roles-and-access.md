@@ -21,6 +21,7 @@ Use the bank's normal access process. Don't build one.
 | Product owner | Transformation PO | Accept ideas; final approval that makes a spec Agreed |
 | Business owner | Business lead | Confirm scope and acceptance criteria; own business decisions |
 | Tech lead | IT lead | Confirm feasibility and non-functional requirements; own technical decisions |
+| QA lead | Professional tester | Confirm acceptance criteria are testable; own test scenarios; re-check scenarios when an Agreed spec changes |
 | Policy owners | Model risk, data, compliance, security | Approve only when their area is flagged; shared across projects |
 | Curator | The PO or a BA | Keep the record tidy, run onboarding, add people, look after the Teams flow. Not an extra approver by default. |
 | Admin | One or two IT people | Repo settings and branch protection. Not a business role. |
@@ -29,7 +30,8 @@ Use the bank's normal access process. Don't build one.
 | Item | Approved by |
 |---|---|
 | Idea accepted | Product owner |
-| Spec Agreed | Product owner, with business owner confirming acceptance criteria and tech lead confirming feasibility |
+| Spec Agreed | Product owner, with business owner confirming acceptance criteria, QA confirming testability and tech lead confirming feasibility |
+| Test scenarios agreed | QA lead, with product owner |
 | Decision | The named decider for that kind of decision (scope → business owner, technical → tech lead, priority → product owner), agreed up front |
 | Policy flag cleared | That area's policy owner |
 | Question answered | The question's owner |
@@ -40,7 +42,7 @@ Use the bank's normal access process. Don't build one.
 - **Every role has a backup.** Any one of the role holder and the backup can approve, so leave doesn't block work.
 - **Approvers see only what's theirs,** with the reason: "You're the business owner for FAA scope."
 - **Roles are part of the record.** Changing who approves is a proposal with history, so you can show not only who approved, but that they had the right to.
-- Keep required approvers few. If a spec needs more than three people, the split of decision rights is probably wrong.
+- Keep required approvers few. If a spec needs more than four people, the split of decision rights is probably wrong.
 
 ## How it's stored
 
@@ -57,6 +59,11 @@ people:
     github: priya-s
     roles: [product_owner, curator]
     backup: kasia-m
+  - name: Mei
+    email: mei@example.com
+    github: mei-c
+    roles: [qa_lead]
+    backup: jun-t
   - name: Arjun
     email: arjun@example.com
     github: arjun-r
@@ -65,7 +72,8 @@ people:
 
 decision_rights:
   idea: [product_owner]
-  spec: [product_owner, business_owner, tech_lead]
+  spec: [product_owner, business_owner, qa_lead, tech_lead]
+  tests: [qa_lead, product_owner]
   decision:
     scope: business_owner
     technical: tech_lead
@@ -75,7 +83,7 @@ decision_rights:
 Policy owners live once in `ccm-compass-shared/policy-owners.yaml`.
 
 Compass turns these into GitHub's approval rules:
-- Generates `.github/CODEOWNERS` by path (`ideas/`, `specs/`, `decisions/`, `people.yaml`), listing role holder and backup for each.
+- Generates `.github/CODEOWNERS` by path (`ideas/`, `specs/`, `tests/`, `decisions/`, `people.yaml`), listing role holder and backup for each.
 - Branch protection on `main` requires code-owner review, so no one can skip an approval, even by accident.
 - For specs needing several roles, the `compass/approvals` status check confirms each required role has approved before merge.
 - Regenerate CODEOWNERS whenever `people.yaml` changes, in the same proposal. Never hand-edit it.

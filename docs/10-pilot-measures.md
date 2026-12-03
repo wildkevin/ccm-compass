@@ -12,6 +12,8 @@ The four-week pilot on FAA and the Pricing Agent is judged against a baseline ta
 | Wrong answers | n/a | Zero answers citing a source that doesn't exist; at least 90% graded right | Curators and BAs, blind grading of a random sample of 30 answers per project | Answer log (see below) |
 | Continued use | n/a | Most of the pilot group, business included, still active in week 4 without reminders | Shared with everyone | Compass stats export |
 
+Also tracked (see `13-quality-and-testing.md`): share of specs passing the testability review first time, and defects traced to unclear or changed requirements.
+
 ## Stop or rethink if
 - Business users have stopped opening Compass by week 3.
 - It cites a source that doesn't exist and the cause can't be fixed.

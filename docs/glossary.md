@@ -20,3 +20,6 @@
 | Backup | The person who can approve when a role holder is away |
 | PAT | Personal access token, used to read Jira and Confluence and create Jira stories |
 | Power Automate flow | Turns Compass events into Teams messages; Compass never talks to Teams directly |
+| Testability review | QA's check that each acceptance criterion is concrete, observable and has a worked example |
+| Test scenario | A Given / When / Then case linked to a spec's acceptance criteria (`TS-015-01`), owned by QA |
+| Change impact | The stories, test issues and scenarios affected when an Agreed spec changes |

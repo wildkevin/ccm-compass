@@ -4,12 +4,13 @@ people:
   - name: <display name>
     email: <work email>
     github: <github login>
-    roles: [business_owner]        # contributor | product_owner | business_owner | tech_lead | curator | admin
+    roles: [business_owner]        # contributor | product_owner | business_owner | qa_lead | tech_lead | curator | admin
     backup: <github login of backup>
 
 decision_rights:
   idea: [product_owner]
-  spec: [product_owner, business_owner, tech_lead]
+  spec: [product_owner, business_owner, qa_lead, tech_lead]
+  tests: [qa_lead, product_owner]
   decision:
     scope: business_owner
     technical: tech_lead

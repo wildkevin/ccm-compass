@@ -16,6 +16,7 @@ Start with [`../AGENTS.md`](../AGENTS.md), then read in this order:
 | [10 Pilot measures](10-pilot-measures.md) | Baseline, success and stop criteria, who checks, and the exports the extension provides |
 | [11 Integrations](11-integrations.md) | Jira, Confluence and web without MCP; Teams through Power Automate; the proxy test |
 | [12 Roles and access](12-roles-and-access.md) | Access, roles, who approves what, onboarding people |
+| [13 Quality and testing](13-quality-and-testing.md) | Shift-left QA: testability review, test scenarios, traceability |
 | [Glossary](glossary.md) | Terms |
 
 Supporting material:

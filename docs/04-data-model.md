@@ -5,13 +5,14 @@ One private GitHub repo per product. Only `main` holds Agreed items. Everything 
 ```
 <project-space>/
 ├── AGENTS.md            # how Copilot should behave in this repo (generated from template)
-├── project.yaml         # name, phase, milestones
+├── project.yaml         # name, phase, milestones, recurring meetings and note-takers
 ├── people.yaml          # people, roles, backups, who approves what (see 12-roles-and-access.md)
 ├── context/             # background, stakeholders, glossary pointers
 ├── ideas/IDEA-034.md
 ├── specs/SPEC-015.md
 ├── decisions/DEC-007.md
 ├── questions/Q-011.md
+├── tests/SPEC-015.md   # test scenarios (see 13-quality-and-testing.md)
 ├── evidence/2026-11-30-workshop-deck.md
 ├── policy/              # results of policy checks per spec (written by Compass)
 ├── status.md            # generated
@@ -21,7 +22,7 @@ One private GitHub repo per product. Only `main` holds Agreed items. Everything 
 ```
 
 ## IDs
-`IDEA-`, `SPEC-`, `DEC-`, `Q-` followed by a zero-padded counter per project (`IDEA-034`). Next ID = max existing + 1, computed at proposal time; collisions are resolved by renumbering in the proposal before merge.
+`IDEA-`, `SPEC-`, `DEC-`, `Q-` followed by a zero-padded counter per project (`IDEA-034`). Test scenarios use `TS-<spec number>-<nn>` (`TS-015-01`). Acceptance criteria and non-functional requirements are numbered inside a spec (`AC-1`, `NFR-1`) so scenarios can cite them. Next ID = max existing + 1, computed at proposal time; collisions are resolved by renumbering in the proposal before merge.
 
 ## Labels are derived, not stored
 | Where the item is | Label |
@@ -52,6 +53,8 @@ idea: IDEA-034
 status: proposed        # proposed | agreed | superseded
 owner: priya
 acceptance_confirmed_by: grace   # set when business confirms
+testability_confirmed_by:        # set when QA confirms
+tests: tests/SPEC-015.md
 policy:
   model_risk: flag      # cleared | flag | n/a
   data: cleared

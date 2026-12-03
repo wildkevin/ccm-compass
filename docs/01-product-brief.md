@@ -25,9 +25,9 @@ Talk anywhere. Agree in one place. Compass records what's agreed, helps write it
 
 ## The flow
 1. **Idea.** Anyone describes a problem in plain words. Compass asks analyst-style questions and drafts a one-page idea (problem, outcome, who/what is affected, constraints, open questions). The product owner accepts or declines.
-2. **Spec.** Compass drafts the spec from the accepted idea and runs the policy checklists (model risk, data, compliance, security). Flags go to the named policy owner. The product owner reviews rather than writes; business confirms acceptance criteria; the tech lead advises on higher-risk items.
+2. **Spec.** Compass drafts the spec from the accepted idea and runs the policy checklists (model risk, data, compliance, security). Flags go to the named policy owner. The product owner reviews rather than writes; business confirms acceptance criteria; QA confirms they're testable and drafts test scenarios; the tech lead advises on higher-risk items.
 3. **Agreed.** The product owner approves. The status page and Teams update automatically.
-4. **Ready for Jira.** Compass runs a Ready check; the BA creates Jira stories linked to the spec ID.
+4. **Ready for Jira.** Compass runs a Ready check, including agreed test scenarios; the BA creates Jira stories and test issues linked to the spec ID.
 
 Feedback loop: findings from reviewing agent output come back in as new Ideas.
 
@@ -37,6 +37,7 @@ Feedback loop: findings from reviewing agent output come back in as new Ideas.
 | Originator | Business (and anyone) | Raise ideas and questions, add documents, confirm acceptance criteria |
 | Product owner / curator | Transformation lead per product | Accept ideas, approve specs, keep the record tidy, weekly review |
 | Business analyst | IT | Ready check, Jira stories linked to specs |
+| QA | IT (professional testers) | Testability review from the spec stage, test scenarios, test issues linked to specs |
 | Tech lead | IT | Feasibility, non-functional requirements, consulted on higher-risk specs |
 | Developer | IT | Ask Compass first, raise questions |
 | Policy owner | Model risk, data (CDO), compliance, information security | Own checklists, clear flags |
